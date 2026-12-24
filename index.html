@@ -224,7 +224,7 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
   <section id="reports" class="wrap" aria-labelledby="reports-h">
     <p class="sec-kicker">03 / FIND YOUR STORY</p>
     <h2 id="reports-h">더 깊이 알고 싶은 이야기</h2>
-    <p class="help">지금의 고민에 맞는 리포트를 골라 보세요. <strong>실결제는 아직 준비 중</strong>이라 지금은 구매할 수 없고, 각 리포트의 분량·목차·샘플만 미리 보여 드려요.</p>
+    <p class="help">지금의 고민에 맞는 리포트를 골라 보세요. <strong>2027 신년운세 리포트는 지금 바로 구매</strong>하실 수 있고, 다른 리포트는 분량·목차·샘플을 미리 보여 드려요.</p>
     <div class="products" id="product-list"></div>
   </section>
 
@@ -922,7 +922,7 @@ $("#share-btn").addEventListener("click", async ()=>{
 
 /* ---------- 리포트 상품 ---------- */
 const PRODUCTS = [
-  {name:"2027 신년운세", price:"990원", pages:"A4 약 11~12쪽 · 목차: 십성 정밀 분석 / 대운 흐름 / 2027년 전체 흐름 / 월별 키워드 / 재물·일·관계 / 행운 습관",
+  {name:"2027 신년운세", price:"990원", link:"https://www.groble.im/products/v9DSHN", pages:"A4 약 11~12쪽 · 목차: 십성 정밀 분석 / 대운 흐름 / 2027년 전체 흐름 / 월별 키워드 / 재물·일·관계 / 행운 습관",
    sample:"“2027년은 씨앗을 심는 해예요. 상반기에 시작한 작은 습관이 하반기의 큰 흐름을 바꿉니다.”"},
   {name:"연애·결혼운", price:"1,990원", pages:"A4 약 8쪽 · 목차: 나의 연애 성향 / 끌리는 상대의 결 / 관계가 깊어지는 시기 / 소통 조언",
    sample:"“당신은 천천히 데워지는 사람이에요. 서두르지 않는 관계에서 가장 빛납니다.”"},
@@ -938,10 +938,10 @@ const PRODUCTS = [
 $("#product-list").innerHTML = PRODUCTS.map(p=>`
   <article class="product">
     <h3>${p.name}</h3>
-    <p class="price">${p.price} <span class="badge">결제 준비 중</span></p>
-    <ul><li>${p.pages}</li><li>결제 연동 후 이메일·복구코드로 결과 수령 예정</li></ul>
+    <p class="price">${p.price}${p.link?"":' <span class="badge">결제 준비 중</span>'}</p>
+    <ul><li>${p.pages}</li><li>${p.link?"그로블 상품 페이지에서 구매할 수 있어요":"결제 연동 후 이메일·복구코드로 결과 수령 예정"}</li></ul>
     <p class="sample">샘플 문구<br>${p.sample}</p>
-    <button type="button" class="btn" disabled aria-disabled="true">결제 준비 중이라 아직 구매할 수 없어요</button>
+    ${p.link?'<a class="btn" href="'+p.link+'" target="_blank" rel="noopener">'+p.price+'에 리포트 받기</a>':'<button type="button" class="btn" disabled aria-disabled="true">결제 준비 중이라 아직 구매할 수 없어요</button>'}
   </article>`).join("");
 
 /* ---------- 약관 모달 ---------- */
