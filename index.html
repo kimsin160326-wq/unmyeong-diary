@@ -172,7 +172,7 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
         <input type="checkbox" id="time-unknown">
         <span>출생시간을 몰라요 (시주를 제외하고 계산해요)</span>
       </label>
-      <p class="help">계산 기준: 입력한 날짜·시각을 <strong>한국시간(KST, UTC+9)</strong>으로 보고 계산해요. 년주는 입춘, 월주는 12절기의 입절 시각을 태양 황경 천문 계산으로 구해 나눠요(알려진 절기 시각과 대조 시 수 분 수준의 오차가 있을 수 있어, 입절 시각 전후 약 10분 이내 출생은 경계가 달라질 수 있어요). 일주는 자정(0시) 기준이라 23시 출생도 그날의 일주를 쓰고 시주만 자시로 잡아요(23시에 다음 날 일주로 넘기는 만세력과는 다를 수 있어요). 해외에서 태어났다면 출생 시각을 한국시간으로 환산해 입력해 주세요. 음력·윤달 날짜는 입력할 수 없으니 양력으로 변환해 입력해 주세요.</p>
+      <p class="help">계산 기준: 입력한 날짜·시각을 <strong>한국시간(KST, UTC+9)</strong>으로 보고 계산해요. 년주는 입춘, 월주는 12절기의 입절 시각을 태양 황경 천문 계산으로 구해 나눠요(알려진 절기 시각과 대조 시 수 분 수준의 오차가 있을 수 있어, 입절 시각 전후 약 15분 이내 출생은 경계가 달라질 수 있어요). 일주는 자정(0시) 기준이라 23시 출생도 그날의 일주를 쓰고 시주만 자시로 잡아요(23시에 다음 날 일주로 넘기는 만세력과는 다를 수 있어요). 해외에서 태어났다면 출생 시각을 한국시간으로 환산해 입력해 주세요. 음력·윤달 날짜는 입력할 수 없으니 양력으로 변환해 입력해 주세요.</p>
       <p class="error" id="form-error" role="alert"></p>
       <button type="submit" class="btn gold" style="width:100%">내 사주팔자 보기</button>
     </form>
@@ -214,11 +214,21 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
       <h3 class="serif">오늘의 자기성찰 질문</h3>
       <p class="q" id="reflect-q"></p>
       <div class="share-row">
+        <button type="button" class="btn" id="share-card-btn">요약 카드 이미지 저장·공유</button>
         <button type="button" class="btn ghost" id="share-btn">결과 링크 복사·공유</button>
+        <a class="btn ghost" id="friend-cta" href="#birth">친구 사주도 보기</a>
         <a class="btn ghost" href="https://www.instagram.com/destiniy_diary_saju" target="_blank" rel="noopener">@destiniy_diary_saju에서 더 보기</a>
       </div>
-      <p class="help">공유 링크에는 생년월일이 포함되지 않아요. 결과는 이 화면에서만 보여요.</p>
+      <p class="help">공유 링크와 요약 카드에는 생년월일이 포함되지 않아요. 결과는 이 화면에서만 보여요.</p>
     </div>
+    <div class="card">
+      <p class="sec-kicker">NEXT · 990원 맞춤 리포트</p>
+      <h3 class="serif">2027년, 내 사주를 더 깊이 읽고 싶다면</h3>
+      <p class="help">십성 정밀 분석과 대운·월별 흐름을 담은 2027 신년운세 리포트를 지금 만나 보세요.</p>
+      <a class="btn gold" id="result-report-cta" data-anon-event="paid-click" href="https://www.groble.im/products/v9DSHN" target="_blank" rel="noopener" style="width:100%;text-align:center">990원 맞춤 리포트 보러 가기</a>
+      <p class="help" style="margin-top:12px">그로블 상품 페이지로 이동해요. 다른 리포트는 <a href="#reports">03 리포트 섹션</a>에서 볼 수 있어요.</p>
+    </div>
+    <canvas id="share-card-canvas" width="1080" height="1350" class="hidden" aria-hidden="true"></canvas>
   </section>
 
   <section id="reports" class="wrap" aria-labelledby="reports-h">
@@ -242,7 +252,7 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
     </details>
     <details>
       <summary>절기와 자시(23시)는 어떤 기준으로 계산하나요?</summary>
-      <p>년주는 입춘, 월주는 12절기의 입절 시각을 태양 황경(태양이 황도를 따라 움직인 각도) 계산으로 구해 나눠요. 입력 시각은 한국시간(KST) 기준이에요. 일주는 자정 기준이라 23시 출생도 그날의 일주를 쓰고 시주만 자시로 잡습니다. 절기 계산은 알려진 입절 시각과 수 분 수준의 오차가 있을 수 있어, 입절 전후 약 10분 이내에 태어났다면 만세력과 경계가 달라질 수 있어요.</p>
+      <p>년주는 입춘, 월주는 12절기의 입절 시각을 태양 황경(태양이 황도를 따라 움직인 각도) 계산으로 구해 나눠요. 입력 시각은 한국시간(KST) 기준이에요. 일주는 자정 기준이라 23시 출생도 그날의 일주를 쓰고 시주만 자시로 잡습니다. 절기 계산은 알려진 입절 시각과 수 분 수준의 오차가 있을 수 있어, 입절 전후 약 15분 이내에 태어났다면 만세력과 경계가 달라질 수 있어요.</p>
     </details>
     <details>
       <summary>사주가 미래를 정확히 예측하나요?</summary>
@@ -254,7 +264,7 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
     </details>
     <details>
       <summary>리포트는 언제 살 수 있나요?</summary>
-      <p>결제 연동을 준비 중이에요. 준비가 끝나면 인스타그램 <a href="https://www.instagram.com/destiniy_diary_saju" target="_blank" rel="noopener">@destiniy_diary_saju</a>에서 먼저 알려 드릴게요.</p>
+      <p>유료 리포트는 <a href="#reports">03 리포트 섹션</a>의 그로블 링크에서 <strong>지금 바로 구매</strong>할 수 있어요. 2027 신년운세 990원 리포트를 비롯한 맞춤 리포트의 가격과 구성은 리포트 카드에서 확인해 주세요.</p>
     </details>
   </section>
 </main>
@@ -296,7 +306,7 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
    - 대운: 성별+년간 음양 자동 판정(직접 선택 시 우선), 대운수는
            절입까지 일수/3 반올림, 월주 기준 8개
    한계: 절기 계산은 알려진 입절 시각과 수 분 오차 가능(입절 전후
-         약 10분 이내 출생은 경계가 달라질 수 있음), 해외 출생은
+         약 15분 이내 출생은 경계가 달라질 수 있음), 해외 출생은
          한국시간 환산 필요, 음력/윤달 입력 불가(양력 변환 필요).
 
    검증 케이스 (runSelfTests()로 확인, 콘솔 출력)
@@ -736,6 +746,7 @@ runSelfTests();
 
 /* ---------- 화면 ---------- */
 const $ = s => document.querySelector(s);
+let lastResult = null;
 const form = $("#birth-form"), err = $("#form-error");
 $("#time-unknown").addEventListener("change", e=>{
   $("#birth-time").disabled = e.target.checked;
@@ -844,12 +855,12 @@ function renderResult(y,m,d,hour,minute,noTime,gender,direction){
     const basis = du.conflict
       ? `직접 선택하신 ${dirName}을 우선했어요. 성별과 년간 음양으로 자동 판정하면 ${du.auto==="forward"?"순행":"역행"}이라 서로 달라요.`
       : (direction ? `직접 선택하신 ${dirName}으로 계산했어요.`
-                   : `${c.year.stem}년(${du.yangYear?"양년":"음년"})과 성별로 자동 판정한 ${dirName}이에요.`);
+                   : `${c.year.label}년(${du.yangYear?"양년":"음년"})과 성별로 자동 판정한 ${dirName}이에요.`);
     const jeolRef = du.direction==="forward"
       ? `다음 절기 ${c.nextJeol.name}(${formatKST(c.nextJeol.ms)})까지 약 ${du.days.toFixed(1)}일`
       : `직전 절기 ${c.prevJeol.name}(${formatKST(c.prevJeol.ms)})부터 약 ${du.days.toFixed(1)}일`;
     $("#daeun-note").textContent =
-      `${basis} 대운수는 ${jeolRef}을 3으로 나눠 반올림한 ${du.startAge}로, 만 ${du.startAge}세 무렵부터 10년씩 바뀌는 흐름으로 읽어요.` +
+      `${basis} 대운수는 ${jeolRef}을 3으로 나눠 반올림한 ${du.startAge}세로, 만 ${du.startAge}세 무렵부터 10년씩 바뀌는 흐름으로 읽어요.` +
       (noTime ? " 출생시간을 몰라 정오 대표 시각으로 계산했으니 대운수가 1 정도 달라질 수 있어요." : "");
     // 현재 만 나이(KST 오늘 기준)
     const nowKst = new Date(Date.now() + 9*3600000);
@@ -867,7 +878,7 @@ function renderResult(y,m,d,hour,minute,noTime,gender,direction){
        </div>`).join("");
     flowEl.classList.remove("hidden");
     if(curIdx < 0){
-      flowEl.textContent = `지금(만 ${age}세)은 첫 대운 ${du.list[0].pillar.label}이 시작되기 전 구간으로 읽을 수 있어요. 대운은 10년 단위 흐름을 보는 상징이니, 단정보다는 자기성찰의 실마리로 가볍게 참고해 주세요.`;
+      flowEl.textContent = `지금(만 ${age}세)은 첫 대운 ${du.list[0].pillar.label}${josa(du.list[0].pillar.label,"이","가")} 시작되기 전 구간으로 읽을 수 있어요. 대운은 10년 단위 흐름을 보는 상징이니, 단정보다는 자기성찰의 실마리로 가볍게 참고해 주세요.`;
     } else if(beyond){
       flowEl.textContent = `지금(만 ${age}세)은 표시한 여덟 대운 구간을 지난 시기예요. 대운은 10년 단위 흐름을 보는 상징이니, 단정보다는 자기성찰의 실마리로 가볍게 참고해 주세요.`;
     } else {
@@ -888,7 +899,7 @@ function renderResult(y,m,d,hour,minute,noTime,gender,direction){
       ? `${EL_FLAVOR[p.stemEl]} ${EL_NAME[p.stemEl]} 기운이 겹쳐 머물러요`
       : `${EL_FLAVOR[p.stemEl]} ${EL_NAME[p.stemEl]} 기운과 ${EL_FLAVOR[p.branchEl]} ${EL_NAME[p.branchEl]} 기운이 함께 머물러요`;
     const mainHs = hiddenStemsOf(p.branch).find(h=>h.role==="본기");
-    return `<li><strong>${name} ${p.label}(${p.stemH}${p.branchH})</strong> — ${meaning}. 이 자리에는 ${flavors}. 지지 속 지장간은 ${hsHtml(p.branch)}이고, 본기 ${mainHs.stem}은 일간에게 ${tenGodOf(stem,mainHs.stem)}의 결로 읽을 수 있어요.</li>`;
+    return `<li><strong>${name} ${p.label}(${p.stemH}${p.branchH})</strong> — ${meaning}. 이 자리에는 ${flavors}. 지지 속 지장간은 ${hsHtml(p.branch)}이고, 본기 ${mainHs.stem}${josa(mainHs.stem,"은","는")} 일간에게 ${tenGodOf(stem,mainHs.stem)}의 결로 읽을 수 있어요.</li>`;
   }).join("");
 
   // 오늘의 운세: 일진 + 내 일간과의 십성 관계 + 조언 (3문장)
@@ -900,6 +911,14 @@ function renderResult(y,m,d,hour,minute,noTime,gender,direction){
     `${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일, 오늘의 일진은 ${today.day.label}(${today.day.stemH}${today.day.branchH})${josa(today.day.label,"이에요","예요")}. ` +
     `내 일간 ${stem}에게는 ${todayGod}의 흐름으로, ${rel[0]} ${rel[1]}`;
 
+  lastResult = {
+    dayLabel: c.day.label,
+    dayHanja: c.day.stemH + c.day.branchH,
+    dayStem: stem,
+    symbol: info.symbol,
+    oneline: info.oneline,
+    elements: EL_CYCLE.map(el=>({el, name:EL_NAME[el], score:fmtN(counts[el]), pct:total ? counts[el]/total : 0}))
+  };
   const sec = $("#result");
   sec.classList.remove("hidden");
   trackAnonymousPageview("free-result"); sec.scrollIntoView({behavior:"smooth", block:"start"});
@@ -920,7 +939,128 @@ $("#share-btn").addEventListener("click", async ()=>{
   catch(e){ toast("주소창의 링크를 복사해 공유해 주세요."); }
 });
 
-/* 익명 집계: 생년월일 등 개인정보 없이 고정 이벤트명만 가상 경로와 쿼리(?event=...)로 바꿔 Cloudflare Web Analytics SPA 페이지뷰로 셉니다. 해시만 바꾸면 페이지뷰가 발생하지 않고 쿼리만으로는 Path에서 구분되지 않을 수 있어 /event/free-result, /event/paid-click 경로를 함께 씁니다. */ const ANON_EVENTS=new Set(["free-result","paid-click"]); const anonBasePath=(location.pathname.replace(/\/event\/(free-result|paid-click)\/?$/,"/")||"/"); if(/\/event\/(free-result|paid-click)\/?$/.test(location.pathname)){try{history.replaceState(null,"",anonBasePath);}catch(e){}} function trackAnonymousPageview(event){if(!ANON_EVENTS.has(event))return;try{const base=anonBasePath.endsWith("/")?anonBasePath.slice(0,-1):anonBasePath;history.pushState({anonEvent:event},"",base+"/event/"+event+"?event="+event);}catch(e){}} document.addEventListener("click",function(e){const a=e.target.closest&&e.target.closest("#product-list a.btn[href]");if(a)trackAnonymousPageview("paid-click");},true);
+/* 요약 카드 이미지(Canvas PNG) */
+function roundRectPath(ctx,x,y,w,h,r){
+  const rr = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+rr,y);
+  ctx.arcTo(x+w,y,x+w,y+h,rr);
+  ctx.arcTo(x+w,y+h,x,y+h,rr);
+  ctx.arcTo(x,y+h,x,y,rr);
+  ctx.arcTo(x,y,x+w,y,rr);
+  ctx.closePath();
+}
+function fitCanvasLines(ctx,text,maxWidth){
+  const words = String(text).split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = "";
+  for(const word of words){
+    const test = line ? line + " " + word : word;
+    if(ctx.measureText(test).width <= maxWidth){ line = test; continue; }
+    if(line){ lines.push(line); line = ""; }
+    if(ctx.measureText(word).width <= maxWidth){ line = word; continue; }
+    let chunk = "";
+    for(const ch of word){
+      if(chunk && ctx.measureText(chunk + ch).width > maxWidth){ lines.push(chunk); chunk = ch; }
+      else chunk += ch;
+    }
+    line = chunk;
+  }
+  if(line) lines.push(line);
+  return lines.length ? lines : [""];
+}
+function buildShareCard(data){
+  const canvas = $("#share-card-canvas");
+  if(!canvas) return null;
+  const ctx = canvas.getContext && canvas.getContext("2d");
+  if(!ctx) return null;
+  const W = canvas.width, H = canvas.height;
+  const sans = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
+  const serif = '"Noto Serif KR","Apple SD Gothic Neo",serif';
+  const colors = {목:"#5F7D4F", 화:"#B4552D", 토:"#B0843E", 금:"#8A8FA3", 수:"#3E5C76"};
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = "#F7F0E3"; ctx.fillRect(0,0,W,H);
+  roundRectPath(ctx,60,60,960,1230,40);
+  ctx.fillStyle = "#FFFDF7"; ctx.fill();
+  ctx.strokeStyle = "#E3D5B8"; ctx.lineWidth = 2; ctx.stroke();
+
+  // 머리글
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#B0843E"; ctx.font = `700 46px ${serif}`; ctx.fillText("☾",116,178);
+  ctx.fillStyle = "#232640"; ctx.font = `700 38px ${serif}`; ctx.fillText("운명일기",188,174);
+  ctx.fillStyle = "#6B6252"; ctx.font = `500 26px ${sans}`; ctx.textAlign = "right"; ctx.fillText("내 사주 요약",960,170);
+  ctx.strokeStyle = "#E3D5B8"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(120,224); ctx.lineTo(960,224); ctx.stroke();
+
+  // 일주
+  ctx.textAlign = "left"; ctx.fillStyle = "#B0843E"; ctx.font = `700 28px ${sans}`; ctx.fillText("일주",120,296);
+  ctx.fillStyle = "#232640"; ctx.font = `700 144px ${serif}`; ctx.fillText(data.dayLabel,116,442);
+  const dayW = ctx.measureText(data.dayLabel).width;
+  ctx.fillStyle = "#7A485C"; ctx.font = `600 66px ${serif}`; ctx.fillText(data.dayHanja,116+dayW+36,436);
+  ctx.fillStyle = "#6B6252"; ctx.font = `500 32px ${sans}`; ctx.fillText(`일간 ${data.dayStem} · ${data.symbol}`,120,510);
+
+  // 핵심 한 줄
+  roundRectPath(ctx,110,555,860,210,28);
+  ctx.fillStyle = "#F7F0E3"; ctx.fill(); ctx.strokeStyle = "#E3D5B8"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = "#232640"; ctx.font = `700 42px ${serif}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const lines = fitCanvasLines(ctx, data.oneline, 780);
+  const lineH = 58;
+  const totalH = lines.length * lineH;
+  lines.forEach((l,i)=>ctx.fillText(l, 540, 660 - totalH/2 + lineH/2 + i*lineH));
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+
+  // 오행 분포
+  ctx.fillStyle = "#232640"; ctx.font = `700 36px ${serif}`; ctx.fillText("오행 분포",120,842);
+  const barStart = 884, barGap = 50, barW = 640, barH = 20;
+  data.elements.forEach((e,i)=>{
+    const y = barStart + i * barGap;
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#6B6252"; ctx.font = `600 27px ${sans}`; ctx.textAlign = "left"; ctx.fillText(e.name,120,y+barH/2);
+    roundRectPath(ctx,240,y,barW,barH,barH/2); ctx.fillStyle = "#EFE4CB"; ctx.fill();
+    const fillW = Math.max(0, Math.min(barW, barW * e.pct));
+    if(fillW > 0){ roundRectPath(ctx,240,y,fillW,barH,barH/2); ctx.fillStyle = colors[e.el]; ctx.fill(); }
+    ctx.fillStyle = "#232640"; ctx.font = `600 26px ${sans}`; ctx.textAlign = "right"; ctx.fillText(e.score,960,y+barH/2);
+  });
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+
+  // 워터마크
+  ctx.strokeStyle = "#E3D5B8"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(120,1150); ctx.lineTo(960,1150); ctx.stroke();
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "#B0843E"; ctx.font = `700 34px ${serif}`; ctx.fillText("unmyeong-diary.onrender.com",540,1210);
+  ctx.fillStyle = "#6B6252"; ctx.font = `500 22px ${sans}`; ctx.fillText("나를 알아가는 작은 시간 · 운명일기",540,1254);
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  return canvas;
+}
+function dataUrlToBlob(dataUrl){
+  const parts = dataUrl.split(",");
+  const bin = atob(parts[1]);
+  const arr = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], {type:"image/png"});
+}
+$("#share-card-btn").addEventListener("click", async ()=>{
+  if(!lastResult){ toast("먼저 사주 결과를 확인해 주세요."); return; }
+  const canvas = buildShareCard(lastResult);
+  if(!canvas){ toast("이 브라우저에서는 요약 카드를 만들 수 없어요."); return; }
+  const dataUrl = canvas.toDataURL("image/png");
+  const fileName = "unmyeong-diary-card.png";
+  try{
+    const file = new File([dataUrlToBlob(dataUrl)], fileName, {type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:"운명일기", text:"내 사주 요약 카드"});
+      return;
+    }
+  }catch(e){
+    if(e.name === "AbortError") return;
+  }
+  const a = document.createElement("a");
+  a.href = dataUrl; a.download = fileName;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast("요약 카드가 저장됐어요.");
+});
+
+/* 익명 집계: 생년월일 등 개인정보 없이 고정 이벤트명만 가상 경로와 쿼리(?event=...)로 바꿔 Cloudflare Web Analytics SPA 페이지뷰로 셉니다. 해시만 바꾸면 페이지뷰가 발생하지 않고 쿼리만으로는 Path에서 구분되지 않을 수 있어 /event/free-result, /event/paid-click 경로를 함께 씁니다. */ const ANON_EVENTS=new Set(["free-result","paid-click"]); const anonBasePath=(location.pathname.replace(/\/event\/(free-result|paid-click)\/?$/,"/")||"/"); if(/\/event\/(free-result|paid-click)\/?$/.test(location.pathname)){try{history.replaceState(null,"",anonBasePath);}catch(e){}} function trackAnonymousPageview(event){if(!ANON_EVENTS.has(event))return;try{const base=anonBasePath.endsWith("/")?anonBasePath.slice(0,-1):anonBasePath;history.pushState({anonEvent:event},"",base+"/event/"+event+"?event="+event);}catch(e){}} document.addEventListener("click",function(e){const a=e.target.closest&&e.target.closest("#product-list a.btn[href], a[data-anon-event]");if(!a)return;const ev=a.dataset.anonEvent||"paid-click";if(ANON_EVENTS.has(ev))trackAnonymousPageview(ev);},true);
 const PRODUCTS = [
   {name:"2027 신년운세", price:"990원", link:"https://www.groble.im/products/v9DSHN", pages:"A4 약 11~12쪽 · 목차: 십성 정밀 분석 / 대운 흐름 / 2027년 전체 흐름 / 월별 키워드 / 재물·일·관계 / 행운 습관",
    sample:"“2027년은 씨앗을 심는 해예요. 상반기에 시작한 작은 습관이 하반기의 큰 흐름을 바꿉니다.”"},
@@ -946,26 +1086,27 @@ $("#product-list").innerHTML = PRODUCTS.map(p=>`
 
 /* ---------- 약관 모달 ---------- */
 const MODALS = {
-  terms:{title:"이용약관 (실결제 전 기준 문안)", body:`
+  terms:{title:"이용약관", body:`
     <p>운명일기는 전통 명리의 상징을 활용한 오락·자기성찰 콘텐츠 서비스입니다.</p>
     <ul>
       <li>무료 풀이는 브라우저 안에서 계산되며, 결과의 정확성을 보장하지 않습니다.</li>
-      <li>유료 리포트는 결제 연동이 완료된 뒤 판매를 시작합니다. 판매 시작 시 가격, 제공 방식, 사업자 정보를 이 페이지에 표시합니다.</li>
+      <li>유료 리포트는 그로블 상품 페이지에서 현재 판매 중입니다. 가격과 제공 방식은 이 페이지의 리포트 안내와 그로블 상품 페이지를 따르며, 사업자 정보는 이 페이지에 표시합니다.</li>
       <li>콘텐츠는 개인 감상용이며 무단 복제·재판매를 금지합니다.</li>
       <li>사업자 정보: 출시 전 입력 필요</li>
     </ul>`},
-  privacy:{title:"개인정보 안내 (실결제 전 기준 문안)", body:`
+  privacy:{title:"개인정보 안내", body:`
     <ul>
       <li>무료 풀이: 입력한 생년월일·출생시간은 서버로 전송·저장되지 않고 브라우저 안에서만 계산됩니다.</li>
-      <li>유료 리포트 판매 시작 시 수집 항목(주문·결제·결과 수령 정보), 보관 기간, 삭제 방법을 별도로 고지하고 동의를 받습니다.</li>
+      <li>유료 리포트는 그로블 상품 페이지에서 구매할 수 있으며, 주문·결제 과정의 정보는 그로블의 개인정보 처리 방침을 따릅니다.</li>
+      <li>결과 수령을 위해 필요한 정보의 수집·이용 내용은 구매 화면에서 확인해 주세요.</li>
       <li>궁합 리포트는 상대방의 동의를 받은 경우에만 상대 정보를 입력해 주세요.</li>
       <li>문의 채널: 출시 전 입력 필요</li>
     </ul>`},
-  refund:{title:"환불 안내 (실결제 전 기준 문안)", body:`
+  refund:{title:"환불 안내", body:`
     <ul>
-      <li>현재는 실결제를 받지 않으므로 환불 대상 주문이 없습니다.</li>
-      <li>판매 시작 시 디지털 콘텐츠 특성(결과 생성 전/후)에 따른 환불 조건을 결제 화면과 이 안내에 명시합니다.</li>
-      <li>결과가 잘못 생성되거나 열람이 불가능한 경우 재발급 또는 환불로 처리할 예정입니다.</li>
+      <li>유료 리포트는 그로블 상품 페이지에서 판매 중입니다.</li>
+      <li>환불 조건은 구매 시 그로블 상품 페이지와 결제 화면에서 안내하는 내용을 따라 주세요.</li>
+      <li>결과가 잘못 생성되거나 열람이 불가능한 경우 문의 채널로 연락해 주시면 재발급 또는 환불을 안내해 드립니다.</li>
     </ul>`}
 };
 const modal = $("#modal");
