@@ -224,7 +224,7 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
   <section id="reports" class="wrap" aria-labelledby="reports-h">
     <p class="sec-kicker">03 / FIND YOUR STORY</p>
     <h2 id="reports-h">더 깊이 알고 싶은 이야기</h2>
-    <p class="help">지금의 고민에 맞는 리포트를 골라 보세요. <strong>2027 신년운세 리포트는 지금 바로 구매</strong>하실 수 있고, 다른 리포트는 분량·목차·샘플을 미리 보여 드려요.</p>
+    <p class="help">지금의 고민에 맞는 리포트를 골라 보세요. <strong>모든 리포트를 지금 바로 구매</strong>하실 수 있어요. 분량·목차·샘플을 미리 확인해 보세요.</p>
     <div class="products" id="product-list"></div>
   </section>
 
@@ -924,15 +924,15 @@ $("#share-btn").addEventListener("click", async ()=>{
 const PRODUCTS = [
   {name:"2027 신년운세", price:"990원", link:"https://www.groble.im/products/v9DSHN", pages:"A4 약 11~12쪽 · 목차: 십성 정밀 분석 / 대운 흐름 / 2027년 전체 흐름 / 월별 키워드 / 재물·일·관계 / 행운 습관",
    sample:"“2027년은 씨앗을 심는 해예요. 상반기에 시작한 작은 습관이 하반기의 큰 흐름을 바꿉니다.”"},
-  {name:"연애·결혼운", price:"1,990원", pages:"A4 약 8쪽 · 목차: 나의 연애 성향 / 끌리는 상대의 결 / 관계가 깊어지는 시기 / 소통 조언",
+  {name:"연애·결혼운", price:"1,990원", link:"https://www.groble.im/products/ax6GpJ", pages:"A4 약 8쪽 · 목차: 나의 연애 성향 / 끌리는 상대의 결 / 관계가 깊어지는 시기 / 소통 조언",
    sample:"“당신은 천천히 데워지는 사람이에요. 서두르지 않는 관계에서 가장 빛납니다.”"},
-  {name:"재물운", price:"1,990원", pages:"A4 약 8쪽 · 목차: 돈이 모이는 방식 / 지출 습관 점검 / 기회가 오는 시기 / 재물 루틴",
+  {name:"재물운", price:"1,990원", link:"https://www.groble.im/products/8Nzv7f", pages:"A4 약 8쪽 · 목차: 돈이 모이는 방식 / 지출 습관 점검 / 기회가 오는 시기 / 재물 루틴",
    sample:"“버는 힘보다 지키는 구조가 먼저예요. 고정 지출 하나를 정리하면 흐름이 열립니다.”"},
-  {name:"직장·이직운", price:"1,990원", pages:"A4 약 8쪽 · 목차: 맞는 일의 결 / 조직에서의 강점 / 변화의 시기 / 이직 체크리스트",
+  {name:"직장·이직운", price:"1,990원", link:"https://www.groble.im/products/h4Xeft", pages:"A4 약 8쪽 · 목차: 맞는 일의 결 / 조직에서의 강점 / 변화의 시기 / 이직 체크리스트",
    sample:"“지금의 답답함은 방향의 문제라기보다 속도의 문제예요. 준비 기간을 정해 보세요.”"},
-  {name:"우리의 궁합", price:"1,990원", pages:"A4 약 8쪽 · 목차: 두 사람의 일간 비교 / 오행 보완 / 갈등 패턴 / 함께 만드는 루틴 (상대 동의 필요)",
+  {name:"우리의 궁합", price:"1,990원", link:"https://www.groble.im/products/cjsMev", pages:"A4 약 8쪽 · 목차: 두 사람의 일간 비교 / 오행 보완 / 갈등 패턴 / 함께 만드는 루틴 (상대 동의 필요)",
    sample:"“한 사람은 태양, 한 사람은 등불이에요. 밝히는 방식이 다를 뿐 방향은 같아요.”"},
-  {name:"평생 종합사주", price:"4,900원", pages:"A4 약 16쪽 · 목차: 사주팔자 전체 해석 / 대운 흐름 / 성격·재물·관계·건강 습관 / 인생 키워드",
+  {name:"평생 종합사주", price:"4,900원", link:"https://www.groble.im/products/WsGKvT", pages:"A4 약 16쪽 · 목차: 사주팔자 전체 해석 / 대운 흐름 / 성격·재물·관계·건강 습관 / 인생 키워드",
    sample:"“당신의 사주는 큰 산의 결이에요. 흔들리지 않는 중심이 인생의 가장 큰 자산입니다.”"}
 ];
 $("#product-list").innerHTML = PRODUCTS.map(p=>`
