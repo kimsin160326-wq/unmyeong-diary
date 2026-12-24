@@ -902,7 +902,7 @@ function renderResult(y,m,d,hour,minute,noTime,gender,direction){
 
   const sec = $("#result");
   sec.classList.remove("hidden");
-  trackAnonymousPageview("#free-result"); sec.scrollIntoView({behavior:"smooth", block:"start"});
+  trackAnonymousPageview("free-result"); sec.scrollIntoView({behavior:"smooth", block:"start"});
 }
 
 /* 공유 */
@@ -911,7 +911,7 @@ function toast(msg){
   setTimeout(()=>t.classList.remove("show"), 2600);
 }
 $("#share-btn").addEventListener("click", async ()=>{
-  const url = location.href.split("#")[0];
+  const url = location.origin + location.pathname.replace(/\/event\/(free-result|paid-click)\/?$/, "/");
   const data = {title:"운명일기", text:"내 일간부터 찾는 쉬운 사주, 운명일기에서 무료로 확인해 보세요.", url};
   if(navigator.share){
     try{ await navigator.share(data); return; }catch(e){ if(e.name==="AbortError") return; }
@@ -920,7 +920,7 @@ $("#share-btn").addEventListener("click", async ()=>{
   catch(e){ toast("주소창의 링크를 복사해 공유해 주세요."); }
 });
 
-/* 익명 클릭 집계: 개인정보 없이 고정 해시만 바꿔 Cloudflare Web Analytics 페이지뷰로 셉니다. */ function trackAnonymousPageview(hash){ try{ history.pushState(null,"",hash); }catch(e){ location.hash=hash; } } $("#product-list").addEventListener("click",e=>{ if(e.target.closest && e.target.closest("a.btn")) trackAnonymousPageview("#paid-click"); }); /* ---------- 리포트 상품 ---------- */
+/* 익명 집계: 생년월일 등 개인정보 없이 고정 이벤트명만 가상 경로와 쿼리(?event=...)로 바꿔 Cloudflare Web Analytics SPA 페이지뷰로 셉니다. 해시만 바꾸면 페이지뷰가 발생하지 않고 쿼리만으로는 Path에서 구분되지 않을 수 있어 /event/free-result, /event/paid-click 경로를 함께 씁니다. */ const ANON_EVENTS=new Set(["free-result","paid-click"]); const anonBasePath=(location.pathname.replace(/\/event\/(free-result|paid-click)\/?$/,"/")||"/"); if(/\/event\/(free-result|paid-click)\/?$/.test(location.pathname)){try{history.replaceState(null,"",anonBasePath);}catch(e){}} function trackAnonymousPageview(event){if(!ANON_EVENTS.has(event))return;try{const base=anonBasePath.endsWith("/")?anonBasePath.slice(0,-1):anonBasePath;history.pushState({anonEvent:event},"",base+"/event/"+event+"?event="+event);}catch(e){}} document.addEventListener("click",function(e){const a=e.target.closest&&e.target.closest("#product-list a.btn[href]");if(a)trackAnonymousPageview("paid-click");},true);
 const PRODUCTS = [
   {name:"2027 신년운세", price:"990원", link:"https://www.groble.im/products/v9DSHN", pages:"A4 약 11~12쪽 · 목차: 십성 정밀 분석 / 대운 흐름 / 2027년 전체 흐름 / 월별 키워드 / 재물·일·관계 / 행운 습관",
    sample:"“2027년은 씨앗을 심는 해예요. 상반기에 시작한 작은 습관이 하반기의 큰 흐름을 바꿉니다.”"},
@@ -980,5 +980,5 @@ document.querySelectorAll("[data-modal]").forEach(btn=>{
 $("#modal-close").addEventListener("click", ()=>modal.close());
 modal.addEventListener("click", e=>{ if(e.target===modal) modal.close(); });
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b0972158a384c919eaa2396b0a3247a"}'></script><!-- End Cloudflare Web Analytics --> </body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b0972158a384c919eaa2396b0a3247a", "spa": true}'></script><!-- End Cloudflare Web Analytics --> </body>
 </html>
