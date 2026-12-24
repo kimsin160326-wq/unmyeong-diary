@@ -103,6 +103,15 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
 .modal-in{padding:28px;max-height:80vh;overflow:auto}
 .modal-in h3{margin-top:0}
 .share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hs{font-size:.78rem;color:var(--muted);display:block;margin-top:6px;line-height:1.45}
+.hs b{color:var(--accent)}
+.daeun-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+@media(max-width:520px){.daeun-grid{grid-template-columns:repeat(2,1fr)}}
+.daeun-cell{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.daeun-cell.current{border:2px solid var(--gold);background:#FBF3DE}
+.daeun-cell .age{font-size:.8rem;color:var(--muted);display:block}
+.daeun-cell .ganji{font-size:1.3rem}
+.daeun-flow{background:#FBF3DE;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
 .hidden{display:none}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);
   color:#FFF8E8;padding:12px 22px;border-radius:999px;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
@@ -140,23 +149,30 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
       <input type="date" id="birth-date" name="birth-date" min="1900-01-01" max="2100-12-31" required autocomplete="bday">
       <div class="row">
         <div>
-          <label for="birth-time">출생시간</label>
+          <label for="birth-time">출생시간 (한국시간 KST)</label>
           <input type="time" id="birth-time" name="birth-time">
         </div>
         <div>
-          <label for="direction">대운 방향 (선택)</label>
-          <select id="direction" name="direction">
+          <label for="gender">성별 (대운 방향 자동 판정용, 선택)</label>
+          <select id="gender" name="gender">
             <option value="">선택하지 않음</option>
-            <option value="forward">순행</option>
-            <option value="backward">역행</option>
+            <option value="female">여성</option>
+            <option value="male">남성</option>
           </select>
         </div>
       </div>
+      <label for="direction">대운 방향 직접 선택 (선택)</label>
+      <select id="direction" name="direction">
+        <option value="">자동 판정 (성별 + 년간 음양)</option>
+        <option value="forward">순행으로 직접 지정</option>
+        <option value="backward">역행으로 직접 지정</option>
+      </select>
+      <p class="help">대운 방향을 직접 지정하면 자동 판정보다 직접 선택을 우선해요. 두 판정이 다르면 결과 화면에 그 사실을 표시해요.</p>
       <label class="check" for="time-unknown">
         <input type="checkbox" id="time-unknown">
         <span>출생시간을 몰라요 (시주를 제외하고 계산해요)</span>
       </label>
-      <p class="help">계산 기준: 한국 표준시, 자정(0시) 일주 기준입니다. 년주는 입춘, 월주는 절기 경계를 근사 날짜로 나누는 시범 계산이라 절기 전후·자시(23~01시)·음력 윤달·해외 출생의 경우 실제 만세력과 다를 수 있어요.</p>
+      <p class="help">계산 기준: 입력한 날짜·시각을 <strong>한국시간(KST, UTC+9)</strong>으로 보고 계산해요. 년주는 입춘, 월주는 12절기의 입절 시각을 태양 황경 천문 계산으로 구해 나눠요(알려진 절기 시각과 대조 시 수 분 수준의 오차가 있을 수 있어, 입절 시각 전후 약 10분 이내 출생은 경계가 달라질 수 있어요). 일주는 자정(0시) 기준이라 23시 출생도 그날의 일주를 쓰고 시주만 자시로 잡아요(23시에 다음 날 일주로 넘기는 만세력과는 다를 수 있어요). 해외에서 태어났다면 출생 시각을 한국시간으로 환산해 입력해 주세요. 음력·윤달 날짜는 입력할 수 없으니 양력으로 변환해 입력해 주세요.</p>
       <p class="error" id="form-error" role="alert"></p>
       <button type="submit" class="btn gold" style="width:100%">내 사주팔자 보기</button>
     </form>
@@ -167,6 +183,7 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
     <h2 id="result-h">나의 사주팔자</h2>
     <div class="card">
       <p id="result-summary" class="help"></p>
+      <p id="term-note" class="help"></p>
       <table class="pillars" aria-label="사주팔자 표">
         <thead><tr><th scope="col">시주</th><th scope="col">일주</th><th scope="col">월주</th><th scope="col">년주</th></tr></thead>
         <tbody><tr id="pillar-row"></tr></tbody>
@@ -181,6 +198,10 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
       <h3 class="serif">드러난 십성</h3>
       <p class="help" id="sipsung-note"></p>
       <div class="desc-block" id="sipsung-list"></div>
+      <h3 class="serif">대운 흐름</h3>
+      <p class="help" id="daeun-note"></p>
+      <div class="daeun-grid" id="daeun-grid"></div>
+      <p class="daeun-flow hidden" id="daeun-flow"></p>
       <h3 class="serif">네 기둥이 말하는 자리</h3>
       <ul class="pillar-list" id="pillar-meanings"></ul>
       <p class="help">위 해석은 전통 명리의 상징을 빌린 자기성찰의 실마리예요. 성향이나 미래를 단정하는 내용이 아니니, 마음에 닿는 부분만 가볍게 참고해 주세요.</p>
@@ -218,6 +239,10 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
     <details>
       <summary>출생 시간을 모르면 어떻게 하나요?</summary>
       <p>시간을 비워 두거나 ‘출생시간을 몰라요’를 선택하면 시주를 제외한 세 기둥으로 결과를 제공해요. 일간은 태어난 날만으로 알 수 있어요.</p>
+    </details>
+    <details>
+      <summary>절기와 자시(23시)는 어떤 기준으로 계산하나요?</summary>
+      <p>년주는 입춘, 월주는 12절기의 입절 시각을 태양 황경(태양이 황도를 따라 움직인 각도) 계산으로 구해 나눠요. 입력 시각은 한국시간(KST) 기준이에요. 일주는 자정 기준이라 23시 출생도 그날의 일주를 쓰고 시주만 자시로 잡습니다. 절기 계산은 알려진 입절 시각과 수 분 수준의 오차가 있을 수 있어, 입절 전후 약 10분 이내에 태어났다면 만세력과 경계가 달라질 수 있어요.</p>
     </details>
     <details>
       <summary>사주가 미래를 정확히 예측하나요?</summary>
@@ -261,13 +286,18 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
 /* ============================================================
    운명일기 사주팔자 계산 (브라우저 내 계산, 서버 전송 없음)
 
-   기준
-   - 년주: 입춘(대략 2월 4일) 이전 출생은 전년도 간지 사용
-   - 월주: 절기 경계를 근사 날짜로 구분 (인월=입춘 ~ 축월=소한)
-   - 일주: 기준일 2000-03-11 = 무진(戊辰)에서 날짜 차이로 계산
-   - 시주: 2시간 단위 지지, 자시(23~01시)부터. 일주는 자정 기준
-   한계: 절기 시각(분 단위), 자시 일주 전환, 음력/윤달, 해외 시간대는
-         반영하지 않는 시범 계산입니다.
+   기준 (입력·표시 모두 한국시간 KST, UTC+9)
+   - 년주: 입춘 입절 시각(태양 황경 315°) 전이면 전년도 간지
+   - 월주: 12절 입절 시각(태양 황경 계산)으로 경계 판정
+   - 일주: 기준일 2000-03-11 = 무진(戊辰)에서 날짜 차이로 계산.
+           자정 기준이라 23시 출생도 당일 일주 유지, 시주만 자시
+   - 시주: 2시간 단위 지지, 자시(23~01시)부터
+   - 지장간: 오행 분포·십성에 가중 반영(본기 1.0·중기 0.5·여기 0.3)
+   - 대운: 성별+년간 음양 자동 판정(직접 선택 시 우선), 대운수는
+           절입까지 일수/3 반올림, 월주 기준 8개
+   한계: 절기 계산은 알려진 입절 시각과 수 분 오차 가능(입절 전후
+         약 10분 이내 출생은 경계가 달라질 수 있음), 해외 출생은
+         한국시간 환산 필요, 음력/윤달 입력 불가(양력 변환 필요).
 
    검증 케이스 (runSelfTests()로 확인, 콘솔 출력)
    - 2000-03-11 10:00 → 경진 / 기묘 / 무진 / 정사
@@ -429,69 +459,277 @@ function pillar(stemIdx, branchIdx){
           branchH:BRANCH_H[branchIdx], stemEl:STEM_EL[stemIdx], branchEl:BR_EL[branchIdx],
           label:STEMS[stemIdx]+BRANCH[branchIdx]};
 }
-/* 절기 근사 경계: [월, 일, 월지 인덱스] — 해당 날짜부터 그 월지 */
-const TERMS = [
-  [1,6,1],   // 소한 → 축월
-  [2,4,2],   // 입춘 → 인월 (새해 간지 시작)
-  [3,6,3],   // 경칩 → 묘월
-  [4,5,4],   // 청명 → 진월
-  [5,6,5],   // 입하 → 사월
-  [6,6,6],   // 망종 → 오월
-  [7,7,7],   // 소서 → 미월
-  [8,8,8],   // 입추 → 신월
-  [9,8,9],   // 백로 → 유월
-  [10,8,10], // 한로 → 술월
-  [11,7,11], // 입동 → 해월
-  [12,7,0]   // 대설 → 자월
+/* ============================================================
+   절기 입절 시각: 태양 황경(solar longitude) 천문 계산
+   - Meeus 저정밀 태양 위치식(겉보기 황경)으로 황경을 구하고,
+     목표 황경(입춘 315° 등)에 도달하는 시각을 이분법으로 찾는다.
+   - 알려진 입춘 시각과 대조: 2024-02-04 17:27 KST → 계산 17:21(약 -6분),
+     2025-02-03 23:10 KST → 계산 23:09(약 -1분),
+     2026-02-04 05:02 KST → 계산 04:56(약 -6분). 수 분 오차 가능.
+   - 모든 입력·표시는 한국시간(KST, UTC+9) 기준.
+   ============================================================ */
+function solarLongitude(msUtc){ // 겉보기 태양 황경(도, 0~360)
+  const jd = msUtc/86400000 + 2440587.5;
+  const T = (jd - 2451545.0)/36525; // J2000부터 율리우스 세기
+  const rad = Math.PI/180;
+  const L0 = 280.46646 + T*(36000.76983 + 0.0003032*T);   // 기하 평균 황경
+  const M  = 357.52911 + T*(35999.05029 - 0.0001537*T);   // 평균 근점 이각
+  const Mr = (M%360)*rad;
+  const C  = (1.914602 - T*(0.004817 + 0.000014*T))*Math.sin(Mr)
+           + (0.019993 - 0.000101*T)*Math.sin(2*Mr)
+           + 0.000289*Math.sin(3*Mr);                     // 중심차
+  const omega = 125.04 - 1934.136*T;
+  const lambda = L0 + C - 0.00569 - 0.00478*Math.sin(omega*rad); // 겉보기 황경 보정
+  return ((lambda%360)+360)%360;
+}
+/* 12절(월 경계): 이름, 태양 황경, 월지 인덱스, 대략의 양력 월·일(탐색 중심) */
+const JEOL = [
+  {name:"소한", lon:285, branch:1,  approx:[1,6]},
+  {name:"입춘", lon:315, branch:2,  approx:[2,4]},
+  {name:"경칩", lon:345, branch:3,  approx:[3,6]},
+  {name:"청명", lon:15,  branch:4,  approx:[4,5]},
+  {name:"입하", lon:45,  branch:5,  approx:[5,6]},
+  {name:"망종", lon:75,  branch:6,  approx:[6,6]},
+  {name:"소서", lon:105, branch:7,  approx:[7,7]},
+  {name:"입추", lon:135, branch:8,  approx:[8,8]},
+  {name:"백로", lon:165, branch:9,  approx:[9,8]},
+  {name:"한로", lon:195, branch:10, approx:[10,8]},
+  {name:"입동", lon:225, branch:11, approx:[11,7]},
+  {name:"대설", lon:255, branch:0,  approx:[12,7]}
 ];
-function calcChart(y, m, d, hour){ // hour: 0-23 또는 null
-  // 사주 연도: 입춘(2/4 근사) 전이면 전년도
-  let sajuYear = (m<2 || (m===2 && d<4)) ? y-1 : y;
+const _termCache = new Map();
+function termInstantMs(year, term){ // 해당 연도 절기의 입절 시각(UTC ms)
+  const key = year+"-"+term.lon;
+  if(_termCache.has(key)) return _termCache.get(key);
+  const center = Date.UTC(year, term.approx[0]-1, term.approx[1], 3); // KST 정오
+  let lo = center - 4*86400000, hi = center + 4*86400000;
+  const diff = ms => ((solarLongitude(ms)-term.lon+540)%360)-180;
+  for(let i=0;i<60;i++){
+    const mid = (lo+hi)/2;
+    if(diff(mid) < 0) lo = mid; else hi = mid;
+  }
+  _termCache.set(key, hi);
+  return hi;
+}
+function jeolAround(year){ // 전년~내년 12절 목록(시각순)
+  const list = [];
+  for(const y of [year-1, year, year+1])
+    for(const t of JEOL) list.push({...t, year:y, ms:termInstantMs(y,t)});
+  return list.sort((a,b)=>a.ms-b.ms);
+}
+function formatKST(ms){
+  const d = new Date(ms + 9*3600000 + 30000); // 표시용 분 단위 반올림
+  const pad = n => String(n).padStart(2,"0");
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} KST`;
+}
+
+/* 지장간: 지지별 [여기, 중기, 본기] (2개면 [여기, 본기]). 가중치 본기 1.0·중기 0.5·여기 0.3 */
+const HIDDEN_STEMS = {
+  자:["임","계"],       축:["계","신","기"], 인:["무","병","갑"], 묘:["갑","을"],
+  진:["을","계","무"],  사:["무","경","병"], 오:["병","기","정"], 미:["정","을","기"],
+  신:["무","임","경"],  유:["경","신"],       술:["신","정","무"], 해:["무","갑","임"]
+};
+const HS_ROLE = list => list.length===3 ? ["여기","중기","본기"] : ["여기","본기"];
+const HS_WEIGHT = {본기:1.0, 중기:0.5, 여기:0.3};
+function hiddenStemsOf(branch){ // [{stem, role, weight, el}]
+  const list = HIDDEN_STEMS[branch], roles = HS_ROLE(list);
+  return list.map((stem,i)=>({stem, role:roles[i], weight:HS_WEIGHT[roles[i]],
+                              el:STEM_EL[STEMS.indexOf(stem)]}));
+}
+/* 오행 가중 분포: 천간 각 1.0, 지지는 지장간 가중합(본기 중심)으로 반영 */
+function elementScores(chart){
+  const counts = {목:0,화:0,토:0,금:0,수:0};
+  [chart.year,chart.month,chart.day,chart.hour].filter(Boolean).forEach(p=>{
+    counts[p.stemEl] += 1.0;
+    hiddenStemsOf(p.branch).forEach(h=>{ counts[h.el] += h.weight; });
+  });
+  return counts;
+}
+/* 십성 가중 점수: 년·월·시간 각 1.0 + 모든 지지 지장간 가중치. 일간 자체는 제외, 일지 지장간 포함 */
+function tenGodScores(chart){
+  const me = chart.day.stem;
+  const map = new Map();
+  const add = (stem, weight, spot)=>{
+    const god = tenGodOf(me, stem);
+    if(!map.has(god)) map.set(god,{score:0, spots:[]});
+    const g = map.get(god); g.score += weight; g.spots.push(spot);
+  };
+  add(chart.year.stem, 1.0, `년간 ${chart.year.stem}`);
+  add(chart.month.stem, 1.0, `월간 ${chart.month.stem}`);
+  if(chart.hour) add(chart.hour.stem, 1.0, `시간 ${chart.hour.stem}`);
+  [["년지",chart.year],["월지",chart.month],["일지",chart.day],["시지",chart.hour]]
+    .filter(([,p])=>p)
+    .forEach(([spot,p])=> hiddenStemsOf(p.branch)
+      .forEach(h=> add(h.stem, h.weight, `${spot} ${p.branch} 지장간 ${h.stem}(${h.role})`)));
+  return [...map.entries()]
+    .map(([god,g])=>({god, score:Math.round(g.score*10)/10, spots:g.spots}))
+    .sort((a,b)=> b.score-a.score);
+}
+
+function calcChart(y, m, d, hour, minute){ // hour: 0-23 또는 null, minute: 0-59 (KST 기준)
+  minute = minute || 0;
+  // 시간 모름이면 정오(KST)를 대표 시각으로 절기 경계를 판정(그날 입절이면 달라질 수 있음)
+  const effHour = (hour===null || hour===undefined) ? 12 : hour;
+  const birthMs = Date.UTC(y, m-1, d, effHour-9, minute); // KST → UTC
+
+  const terms = jeolAround(y);
+  const ipchun = terms.find(t=>t.name==="입춘" && t.year===y);
+  const sajuYear = birthMs < ipchun.ms ? y-1 : y;
   const yearIdx = ((sajuYear-1984)%60+60)%60; // 1984 = 갑자년
   const yearP = pillar(yearIdx%10, yearIdx%12);
 
-  // 월지: 절기 경계로 결정. 1/6 소한 전은 전년 대설 자월
-  let monthBranch = 0;
-  for(const [tm,td,br] of TERMS){
-    if(m>tm || (m===tm && d>=td)) monthBranch = br;
+  let prevJeol = null, nextJeol = null;
+  for(const t of terms){
+    if(t.ms <= birthMs) prevJeol = t;
+    else { nextJeol = t; break; }
   }
-  if(m===1 && d<6) monthBranch = 0; // 자월
-  // 인월 천간: 년간 갑/기→병, 을/경→무, 병/신→경, 정/임→임, 무/계→갑
-  const inStem = [2,4,6,8,0][yearP.stem ? STEMS.indexOf(yearP.stem)%5 : 0];
+  const monthBranch = prevJeol.branch;
+  const inStem = [2,4,6,8,0][STEMS.indexOf(yearP.stem)%5]; // 인월 천간(오호둔)
   const monthOffset = ((monthBranch-2)%12+12)%12; // 인월=0
   const monthP = pillar((inStem+monthOffset)%10, monthBranch);
 
-  // 일주: 2000-03-11 = 무진 (60갑자 인덱스: 무=4, 진=4 → 4)
+  // 일주: 2000-03-11 = 무진. 자정 기준이라 23시도 당일 일주 유지
   const ref = Date.UTC(2000,2,11), cur = Date.UTC(y,m-1,d);
   const diff = Math.round((cur-ref)/86400000);
   const dayIdx = ((4+diff)%60+60)%60;
   const dayP = pillar(dayIdx%10, dayIdx%12);
 
-  // 시주
   let hourP = null;
   if(hour!==null && hour!==undefined){
     const hb = Math.floor(((hour+1)%24)/2); // 23,0→자, 1,2→축 ...
-    const jaStem = [0,2,4,6,8][dayIdx%10%5]; // 일간 갑/기→갑자시 ...
+    const jaStem = [0,2,4,6,8][dayIdx%10%5];
     hourP = pillar((jaStem+hb)%10, hb);
   }
-  return {year:yearP, month:monthP, day:dayP, hour:hourP};
+  return {year:yearP, month:monthP, day:dayP, hour:hourP,
+          birthMs, sajuYear, prevJeol, nextJeol, ipchun};
+}
+
+/* ============================================================
+   대운
+   - 방향 자동 판정: 양년(년간 양) 남성·음년 여성 = 순행, 그 반대 = 역행
+   - 직접 선택한 방향이 있으면 자동 판정보다 우선하고, 충돌 시 표시
+   - 대운수: 순행은 다음 절입까지, 역행은 직전 절입부터의 일수를 3으로
+     나눠 반올림(0이면 1). 첫 대운 시작 나이(만 나이 약식)로 사용
+   - 간지: 월주 다음(순행)/이전(역행) 간지부터 10년씩 8개
+   ============================================================ */
+const DAEUN_GOD_LINE = {
+  비견:"내 기준과 자립의 결이 또렷해지는 흐름으로 읽을 수 있어요. 동료와 나란히 가는 힘과 비교의 마음을 함께 살펴보면 좋아요.",
+  겁재:"추진력과 승부욕이 살아나는 흐름으로 읽을 수 있어요. 속도를 내되 지킬 기준을 정해 두면 마음이 한결 안정될 수 있어요.",
+  식신:"표현하고 만들어 내는 여유의 결이 흐르는 시기로 읽을 수 있어요. 꾸준히 쌓는 즐거움이 삶의 리듬을 만들어 줄 수 있어요.",
+  상관:"재능과 솔직한 표현이 밖으로 드러나는 흐름으로 읽을 수 있어요. 새로운 시도를 하되 말의 온도를 챙기면 관계까지 지킬 수 있어요.",
+  편재:"활동 범위와 기회의 흐름이 넓어지는 시기로 읽을 수 있어요. 넓어지는 만큼 지킬 선을 정해 두면 흐름을 타기 쉬워요.",
+  정재:"현실적인 성과와 관리를 차분히 쌓는 흐름으로 읽을 수 있어요. 작은 루틴이 모여 기반이 되는 시기로 참고해 보세요.",
+  편관:"책임과 도전의 무게가 느껴지는 흐름으로 읽을 수 있어요. 우선순위를 정하고 회복 시간을 챙기는 것이 이 시기의 숙제일 수 있어요.",
+  정관:"규칙과 신뢰를 쌓는 반듯한 흐름으로 읽을 수 있어요. 맡은 일을 마무리하는 힘이 빛나되 스스로를 옥죄지 않는 균형도 살펴보세요.",
+  편인:"직관과 몰입이 깊어지는 흐름으로 읽을 수 있어요. 혼자 파고드는 시간을 현실의 작은 한 걸음과 연결해 보세요.",
+  정인:"배우고 충전하는 흐름으로 읽을 수 있어요. 준비에 시간을 내되 시작의 시점도 함께 정해 두면 좋아요."
+};
+function calcDaeun(chart, opts){ // opts: {gender:"male"|"female"|"", direction:"forward"|"backward"|"", birthYear}
+  const yearStemIdx = STEMS.indexOf(chart.year.stem);
+  const yangYear = yearStemIdx%2===0;
+  let auto = null;
+  if(opts.gender==="male" || opts.gender==="female"){
+    auto = (yangYear === (opts.gender==="male")) ? "forward" : "backward";
+  }
+  const userDir = (opts.direction==="forward" || opts.direction==="backward") ? opts.direction : null;
+  const direction = userDir || auto;
+  if(!direction) return null; // 성별·직접 선택 모두 없으면 판정 불가
+  const conflict = !!(userDir && auto && userDir!==auto);
+
+  const days = direction==="forward"
+    ? (chart.nextJeol.ms - chart.birthMs)/86400000
+    : (chart.birthMs - chart.prevJeol.ms)/86400000;
+  let startAge = Math.round(days/3);
+  if(startAge < 1) startAge = 1;
+  if(startAge > 10) startAge = 10;
+
+  let monthIdx = 0;
+  for(let i=0;i<60;i++)
+    if(STEMS[i%10]===chart.month.stem && BRANCH[i%12]===chart.month.branch){ monthIdx=i; break; }
+  const step = direction==="forward" ? 1 : -1;
+  const list = [];
+  for(let i=0;i<8;i++){
+    const idx = ((monthIdx + step*(i+1))%60+60)%60;
+    const age = startAge + i*10;
+    list.push({pillar:pillar(idx%10, idx%12), startAge:age, endAge:age+9,
+               startYear:opts.birthYear + age});
+  }
+  return {direction, auto, conflict, yangYear, days, startAge, list};
 }
 
 /* 자체 검증 */
 function runSelfTests(){
-  const cases = [
-    [2000,3,11,10,["경진","기묘","무진","정사"]],
-    [2000,1,1,0,["기묘","병자","무오","임자"]],
-    [2024,2,10,12,["갑진","병인","갑진","경오"]]
-  ];
   let ok = true;
-  for(const [y,m,d,h,exp] of cases){
-    const c = calcChart(y,m,d,h);
+  const check = (label, cond, detail)=>{
+    if(!cond) ok = false;
+    console.log(`[운명일기 검증] ${label} ${detail||""} ${cond?"OK":"FAIL"}`);
+  };
+  // 기존 케이스
+  const cases = [
+    [2000,3,11,10,0,["경진","기묘","무진","정사"]],
+    [2000,1,1,0,30,["기묘","병자","무오","임자"]],
+    [2024,2,10,12,0,["갑진","병인","갑진","경오"]]
+  ];
+  for(const [y,m,d,h,mi,exp] of cases){
+    const c = calcChart(y,m,d,h,mi);
     const got = [c.year.label,c.month.label,c.day.label,c.hour.label];
-    const pass = JSON.stringify(got)===JSON.stringify(exp);
-    if(!pass) ok=false;
-    console.log(`[운명일기 검증] ${y}-${m}-${d} ${h}시 → ${got.join("/")} (기대 ${exp.join("/")}) ${pass?"OK":"FAIL"}`);
+    check(`${y}-${m}-${d} ${h}:${String(mi).padStart(2,"0")}`,
+          JSON.stringify(got)===JSON.stringify(exp),
+          `→ ${got.join("/")} (기대 ${exp.join("/")})`);
   }
+  // 절기 입절 시각 대조 (알려진 값, 허용 오차 10분)
+  const knownIpchun = [[2024,"2024-02-04 17:27"],[2025,"2025-02-03 23:10"],[2026,"2026-02-04 05:02"]];
+  for(const [y,known] of knownIpchun){
+    const ms = termInstantMs(y, JEOL.find(t=>t.name==="입춘"));
+    const calc = formatKST(ms).slice(0,16);
+    const knownMs = Date.parse(known.replace(" ","T")+":00+09:00");
+    const errMin = Math.round((ms-knownMs)/60000);
+    check(`${y} 입춘 입절`, Math.abs(errMin)<=10,
+          `계산 ${calc} KST / 알려진 값 ${known} KST / 오차 ${errMin}분`);
+  }
+  // 절기 경계: 2024 입춘(17:27 KST) 전후
+  const before = calcChart(2024,2,4,16,0), after = calcChart(2024,2,4,18,0);
+  check("2024-02-04 16:00 입춘 전", before.year.label==="계묘" && before.month.label==="을축",
+        `→ ${before.year.label}/${before.month.label} (기대 계묘/을축)`);
+  check("2024-02-04 18:00 입춘 후", after.year.label==="갑진" && after.month.label==="병인",
+        `→ ${after.year.label}/${after.month.label} (기대 갑진/병인)`);
+  // 소한 경계: 2024 소한 1/6 새벽 전후 월지 자→축
+  const shBefore = calcChart(2024,1,6,3,0), shAfter = calcChart(2024,1,6,8,0);
+  check("2024-01-06 소한 전후 월지",
+        shBefore.month.branch==="자" && shAfter.month.branch==="축",
+        `→ ${shBefore.month.label} → ${shAfter.month.label}`);
+  // 자시: 23시는 당일 일주 유지 + 자시
+  const jasi = calcChart(2000,3,11,23,30);
+  check("2000-03-11 23:30 자시", jasi.day.label==="무진" && jasi.hour.label==="임자",
+        `→ 일주 ${jasi.day.label} / 시주 ${jasi.hour.label}`);
+  // 지장간 표
+  const inHs = hiddenStemsOf("인").map(h=>h.stem+h.role).join(",");
+  check("인 지장간", inHs==="무여기,병중기,갑본기", `→ ${inHs}`);
+  const jaHs = hiddenStemsOf("자").map(h=>h.stem+h.role).join(",");
+  check("자 지장간", jaHs==="임여기,계본기", `→ ${jaHs}`);
+  const chart1 = calcChart(2000,3,11,10,0);
+  const scores = elementScores(chart1);
+  const scoreSum = Object.values(scores).reduce((a,b)=>a+b,0);
+  check("오행 가중합", Math.abs(scoreSum-(4+1.8+1.3+1.8+1.8))<1e-9,
+        `→ 합 ${scoreSum.toFixed(1)} (천간 4 + 지지 지장간 가중합)`);
+  const gods = tenGodScores(chart1);
+  check("십성 가중 점수 산출", gods.length>0 && gods[0].score>=gods[gods.length-1].score,
+        `→ 1위 ${gods[0].god} ${gods[0].score}점`);
+  // 대운: 2000-03-11 경진년(양년) 남성=순행, 여성=역행
+  const duM = calcDaeun(chart1,{gender:"male",direction:"",birthYear:2000});
+  check("대운 순행(양년 남성)", duM.direction==="forward" && duM.list.length===8,
+        `→ 대운수 ${duM.startAge}, 첫 대운 ${duM.list[0].pillar.label} (${duM.list[0].startAge}세부터)`);
+  const duF = calcDaeun(chart1,{gender:"female",direction:"",birthYear:2000});
+  check("대운 역행(양년 여성)", duF.direction==="backward" && duF.list[0].pillar.label==="무인",
+        `→ 대운수 ${duF.startAge}, 첫 대운 ${duF.list[0].pillar.label} (${duF.list[0].startAge}세부터)`);
+  check("대운 순행 첫 간지=월주 다음", duM.list[0].pillar.label==="경진",
+        `→ 월주 ${chart1.month.label} 다음 ${duM.list[0].pillar.label}`);
+  // 직접 선택 우선 + 충돌 표시
+  const duC = calcDaeun(chart1,{gender:"male",direction:"backward",birthYear:2000});
+  check("대운 직접 선택 우선·충돌", duC.direction==="backward" && duC.conflict===true,
+        `→ 방향 ${duC.direction}, 충돌 ${duC.conflict}`);
+  check("대운 판정 불가(입력 없음)",
+        calcDaeun(chart1,{gender:"",direction:"",birthYear:2000})===null, "");
   return ok;
 }
 runSelfTests();
@@ -512,9 +750,9 @@ form.addEventListener("submit", e=>{
   if(y<1900 || y>2100){ err.textContent = "1900년부터 2100년 사이의 날짜를 입력해 주세요."; return; }
   const unknown = $("#time-unknown").checked;
   const timeVal = $("#birth-time").value;
-  let hour = null;
-  if(!unknown && timeVal) hour = Number(timeVal.split(":")[0]);
-  renderResult(y,m,d,hour,unknown||!timeVal);
+  let hour = null, minute = 0;
+  if(!unknown && timeVal){ const t = timeVal.split(":").map(Number); hour = t[0]; minute = t[1]||0; }
+  renderResult(y,m,d,hour,minute,unknown||!timeVal,$("#gender").value,$("#direction").value);
 });
 
 function josa(word, withBatchim, withoutBatchim){
@@ -523,16 +761,26 @@ function josa(word, withBatchim, withoutBatchim){
   return (code-0xAC00)%28 !== 0 ? withBatchim : withoutBatchim;
 }
 
-function renderResult(y,m,d,hour,noTime){
-  const c = calcChart(y,m,d,hour);
+function renderResult(y,m,d,hour,minute,noTime,gender,direction){
+  const c = calcChart(y,m,d,hour,minute);
   const cols = [c.hour,c.day,c.month,c.year];
+  const hsHtml = branch => hiddenStemsOf(branch)
+    .map(h=> h.role==="본기" ? `<b>${h.stem}(본기)</b>` : `${h.stem}(${h.role})`).join(" · ");
   $("#pillar-row").innerHTML = cols.map(p=> p
     ? `<td><span class="ganji">${p.label}</span><span class="hanja">${p.stemH}${p.branchH}</span>
-       <span class="elem">${EL_NAME[p.stemEl]} · ${EL_NAME[p.branchEl]}</span></td>`
+       <span class="elem">${EL_NAME[p.stemEl]} · ${EL_NAME[p.branchEl]}</span>
+       <span class="hs">지장간 ${hsHtml(p.branch)}</span></td>`
     : `<td><span class="ganji">—</span><span class="elem">시간 모름</span></td>`).join("");
+  const pad2 = n => String(n).padStart(2,"0");
   $("#result-summary").textContent =
-    `양력 ${y}년 ${m}월 ${d}일` + (noTime ? " · 출생시간 모름 (시주 제외)" : ` · ${hour}시 기준`) +
-    " · 절기 경계는 근사 계산이라 실제 만세력과 다를 수 있어요.";
+    `양력 ${y}년 ${m}월 ${d}일` +
+    (noTime ? " · 출생시간 모름 (시주 제외, 절기 경계는 정오 KST 대표 시각으로 판정)"
+            : ` · ${pad2(hour)}:${pad2(minute)} 한국시간(KST) 기준`) +
+    ` · 사주 연도 ${c.sajuYear}년(${c.year.label}년)`;
+  $("#term-note").textContent =
+    `적용된 절기: ${c.prevJeol.name} 입절 ${formatKST(c.prevJeol.ms)}(태양 황경 ${c.prevJeol.lon}°, 계산값) 이후라 ` +
+    `${c.month.branch}월로 계산했어요. 다음 절기는 ${c.nextJeol.name} ${formatKST(c.nextJeol.ms)}예요. ` +
+    "절기 계산은 알려진 입절 시각과 수 분 오차가 있을 수 있어요.";
 
   const stem = c.day.stem, info = ILGAN[stem];
   $("#ilgan-title").textContent = `내 일간은 ${stem}(${c.day.stemH}), ${info.symbol}${josa(info.symbol,"이에요","예요")}`;
@@ -543,27 +791,27 @@ function renderResult(y,m,d,hour,noTime){
   ].map(([h,t])=>`<h4 class="sub-h">${h}</h4><p>${t}</p>`).join("");
   $("#reflect-q").textContent = info.question;
 
-  // 오행 분포 (천간+지지 겉오행, 지장간 제외)
-  const counts = {목:0,화:0,토:0,금:0,수:0};
-  cols.filter(Boolean).forEach(p=>{ counts[p.stemEl]++; counts[p.branchEl]++; });
+  // 오행 분포: 천간 각 1.0 + 지지 지장간 가중(본기 1.0·중기 0.5·여기 0.3)
+  const counts = elementScores(c);
   const total = Object.values(counts).reduce((a,b)=>a+b,0);
+  const fmtN = n => (Math.round(n*10)/10).toFixed(1);
   $("#element-bars").innerHTML = EL_CYCLE.map(el=>
     `<div class="bar-row"><span>${EL_NAME[el]}</span>
        <div class="bar-track"><div class="bar-fill ${EL_CLASS[el]}" style="width:${total?counts[el]/total*100:0}%"></div></div>
-       <span>${counts[el]}</span></div>`).join("");
+       <span>${fmtN(counts[el])}</span></div>`).join("");
   $("#element-note").textContent =
-    "겉으로 드러난 오행(천간·지지) 기준이에요. 많고 적음에 좋고 나쁨이 있는 것은 아니에요.";
+    "천간은 각 1.0점, 지지는 지장간을 본기 1.0·중기 0.5·여기 0.3으로 가중해 합산했어요. 많고 적음에 좋고 나쁨이 있는 것은 아니에요.";
   const maxN = Math.max(...EL_CYCLE.map(el=>counts[el]));
   const minN = Math.min(...EL_CYCLE.map(el=>counts[el]));
   const strongEls = EL_CYCLE.filter(el=>counts[el]===maxN);
   const weakEls = EL_CYCLE.filter(el=>counts[el]===minN);
   const elList = els => els.map(el=>EL_NAME[el]).join("·");
-  let elHtml = `<h4 class="sub-h">가장 두드러진 기운 — ${elList(strongEls)} (${maxN}개${strongEls.length>1?", 동률":""})</h4>` +
+  let elHtml = `<h4 class="sub-h">가장 두드러진 기운 — ${elList(strongEls)} (${fmtN(maxN)}점${strongEls.length>1?", 동률":""})</h4>` +
     strongEls.map(el=>`<p>${ELEMENT_STRONG[el]}</p>`).join("");
   if(minN < maxN){
     const weakTitle = minN===0
-      ? `비어 있는 기운 — ${elList(weakEls)} (0개${weakEls.length>1?", 동률":""})`
-      : `상대적으로 적게 드러난 기운 — ${elList(weakEls)} (${minN}개${weakEls.length>1?", 동률":""})`;
+      ? `비어 있는 기운 — ${elList(weakEls)} (0점${weakEls.length>1?", 동률":""})`
+      : `상대적으로 적게 드러난 기운 — ${elList(weakEls)} (${fmtN(minN)}점${weakEls.length>1?", 동률":""})`;
     elHtml += `<h4 class="sub-h">${weakTitle}</h4>` +
       weakEls.map(el=>`<p>${ELEMENT_WEAK[el]}</p>`).join("");
   } else {
@@ -571,24 +819,65 @@ function renderResult(y,m,d,hour,noTime){
   }
   $("#element-desc").innerHTML = elHtml;
 
-  // 십성: 일간 대비 년간·월간·시간 (일간 제외)
-  const stemSpots = [["년간",c.year],["월간",c.month]];
-  if(c.hour) stemSpots.push(["시간",c.hour]);
-  const godMap = new Map(); // 십성 -> {count, spots[], order}
-  stemSpots.forEach(([spot,p],idx)=>{
-    const god = tenGodOf(stem, p.stem);
-    if(!godMap.has(god)) godMap.set(god,{count:0,spots:[],order:idx});
-    const g = godMap.get(god); g.count++; g.spots.push(`${spot} ${p.stem}`);
-  });
-  const topGods = [...godMap.entries()]
-    .sort((a,b)=> b[1].count-a[1].count || a[1].order-b[1].order)
-    .slice(0,3);
-  $("#sipsung-note").textContent = c.hour
-    ? "일간을 기준으로 년간·월간·시간에 드러난 십성이에요. 자주 드러난 순서로 최대 세 가지까지 보여 드려요."
-    : "출생시간을 몰라 년간·월간 두 천간만으로 계산했어요. 시간을 알면 시간의 십성까지 더해져 해석이 조금 달라질 수 있어요.";
-  $("#sipsung-list").innerHTML = topGods.map(([god,g])=>
-    `<h4 class="sub-h">${god}<span class="chip">${g.spots.join(" · ")}${g.count>1?` · ${g.count}곳`:""}</span></h4><p>${SIPSUNG_DESC[god]}</p>`
-  ).join("");
+  // 십성: 년·월·시간(각 1.0) + 모든 지지 지장간 가중 점수, 상위 3개
+  const topGods = tenGodScores(c).slice(0,3);
+  $("#sipsung-note").textContent =
+    "일간을 기준으로 년간·월간" + (c.hour ? "·시간" : "(출생시간을 몰라 시간 제외)") +
+    "과 각 지지의 지장간(본기 1.0·중기 0.5·여기 0.3)을 가중 합산해 점수가 높은 순서로 최대 세 가지까지 보여 드려요.";
+  $("#sipsung-list").innerHTML = topGods.map(g=>{
+    const spots = g.spots.length>4
+      ? g.spots.slice(0,4).join(" · ") + ` 외 ${g.spots.length-4}곳`
+      : g.spots.join(" · ");
+    return `<h4 class="sub-h">${g.god}<span class="chip">${g.score.toFixed(1)}점 · ${spots}</span></h4><p>${SIPSUNG_DESC[g.god]}</p>`;
+  }).join("");
+
+  // 대운
+  const du = calcDaeun(c,{gender, direction, birthYear:y});
+  const flowEl = $("#daeun-flow");
+  if(!du){
+    $("#daeun-note").textContent =
+      "성별을 선택하거나 대운 방향을 직접 지정하면 대운 흐름을 계산해 드려요. (자동 판정: 양년 남성·음년 여성은 순행, 그 반대는 역행)";
+    $("#daeun-grid").innerHTML = "";
+    flowEl.classList.add("hidden"); flowEl.textContent = "";
+  } else {
+    const dirName = du.direction==="forward" ? "순행" : "역행";
+    const basis = du.conflict
+      ? `직접 선택하신 ${dirName}을 우선했어요. 성별과 년간 음양으로 자동 판정하면 ${du.auto==="forward"?"순행":"역행"}이라 서로 달라요.`
+      : (direction ? `직접 선택하신 ${dirName}으로 계산했어요.`
+                   : `${c.year.stem}년(${du.yangYear?"양년":"음년"})과 성별로 자동 판정한 ${dirName}이에요.`);
+    const jeolRef = du.direction==="forward"
+      ? `다음 절기 ${c.nextJeol.name}(${formatKST(c.nextJeol.ms)})까지 약 ${du.days.toFixed(1)}일`
+      : `직전 절기 ${c.prevJeol.name}(${formatKST(c.prevJeol.ms)})부터 약 ${du.days.toFixed(1)}일`;
+    $("#daeun-note").textContent =
+      `${basis} 대운수는 ${jeolRef}을 3으로 나눠 반올림한 ${du.startAge}로, 만 ${du.startAge}세 무렵부터 10년씩 바뀌는 흐름으로 읽어요.` +
+      (noTime ? " 출생시간을 몰라 정오 대표 시각으로 계산했으니 대운수가 1 정도 달라질 수 있어요." : "");
+    // 현재 만 나이(KST 오늘 기준)
+    const nowKst = new Date(Date.now() + 9*3600000);
+    let age = nowKst.getUTCFullYear() - y;
+    const mdNow = (nowKst.getUTCMonth()+1)*100 + nowKst.getUTCDate();
+    if(mdNow < m*100 + d) age--;
+    const curIdx = age < du.startAge ? -1 : Math.min(7, Math.floor((age-du.startAge)/10));
+    const beyond = age >= du.startAge + 80;
+    $("#daeun-grid").innerHTML = du.list.map((item,i)=>
+      `<div class="daeun-cell${i===curIdx && !beyond ? " current":""}">
+         <span class="age">만 ${item.startAge}~${item.endAge}세 · ${item.startYear}년~</span>
+         <span class="ganji">${item.pillar.label}</span>
+         <span class="hanja">${item.pillar.stemH}${item.pillar.branchH}</span>
+         <span class="elem">${tenGodOf(stem,item.pillar.stem)} · 지장간 ${hsHtml(item.pillar.branch)}</span>
+       </div>`).join("");
+    flowEl.classList.remove("hidden");
+    if(curIdx < 0){
+      flowEl.textContent = `지금(만 ${age}세)은 첫 대운 ${du.list[0].pillar.label}이 시작되기 전 구간으로 읽을 수 있어요. 대운은 10년 단위 흐름을 보는 상징이니, 단정보다는 자기성찰의 실마리로 가볍게 참고해 주세요.`;
+    } else if(beyond){
+      flowEl.textContent = `지금(만 ${age}세)은 표시한 여덟 대운 구간을 지난 시기예요. 대운은 10년 단위 흐름을 보는 상징이니, 단정보다는 자기성찰의 실마리로 가볍게 참고해 주세요.`;
+    } else {
+      const cur = du.list[curIdx];
+      const god = tenGodOf(stem, cur.pillar.stem);
+      flowEl.textContent =
+        `현재 대운은 ${cur.pillar.label}(${cur.pillar.stemH}${cur.pillar.branchH}), 만 ${cur.startAge}~${cur.endAge}세 구간으로, 내 일간 ${stem}에게는 ${god}의 결이에요. ` +
+        DAEUN_GOD_LINE[god] + " 미래를 단정하는 내용이 아니라 자기성찰의 실마리로 가볍게 참고해 주세요.";
+    }
+  }
 
   // 기둥별 의미 (년·월·일·시 순)
   const pillarCols = [c.year,c.month,c.day,c.hour];
@@ -598,7 +887,8 @@ function renderResult(y,m,d,hour,noTime){
     const flavors = p.stemEl===p.branchEl
       ? `${EL_FLAVOR[p.stemEl]} ${EL_NAME[p.stemEl]} 기운이 겹쳐 머물러요`
       : `${EL_FLAVOR[p.stemEl]} ${EL_NAME[p.stemEl]} 기운과 ${EL_FLAVOR[p.branchEl]} ${EL_NAME[p.branchEl]} 기운이 함께 머물러요`;
-    return `<li><strong>${name} ${p.label}(${p.stemH}${p.branchH})</strong> — ${meaning}. 이 자리에는 ${flavors}.</li>`;
+    const mainHs = hiddenStemsOf(p.branch).find(h=>h.role==="본기");
+    return `<li><strong>${name} ${p.label}(${p.stemH}${p.branchH})</strong> — ${meaning}. 이 자리에는 ${flavors}. 지지 속 지장간은 ${hsHtml(p.branch)}이고, 본기 ${mainHs.stem}은 일간에게 ${tenGodOf(stem,mainHs.stem)}의 결로 읽을 수 있어요.</li>`;
   }).join("");
 
   // 오늘의 운세: 일진 + 내 일간과의 십성 관계 + 조언 (3문장)
@@ -632,7 +922,7 @@ $("#share-btn").addEventListener("click", async ()=>{
 
 /* ---------- 리포트 상품 ---------- */
 const PRODUCTS = [
-  {name:"2027 신년운세", price:"990원", pages:"A4 약 6쪽 · 목차: 2027년 전체 흐름 / 월별 키워드 / 일간별 조언 / 행운 습관",
+  {name:"2027 신년운세", price:"990원", pages:"A4 약 11~12쪽 · 목차: 십성 정밀 분석 / 대운 흐름 / 2027년 전체 흐름 / 월별 키워드 / 재물·일·관계 / 행운 습관",
    sample:"“2027년은 씨앗을 심는 해예요. 상반기에 시작한 작은 습관이 하반기의 큰 흐름을 바꿉니다.”"},
   {name:"연애·결혼운", price:"1,990원", pages:"A4 약 8쪽 · 목차: 나의 연애 성향 / 끌리는 상대의 결 / 관계가 깊어지는 시기 / 소통 조언",
    sample:"“당신은 천천히 데워지는 사람이에요. 서두르지 않는 관계에서 가장 빛납니다.”"},
