@@ -902,7 +902,7 @@ function renderResult(y,m,d,hour,minute,noTime,gender,direction){
 
   const sec = $("#result");
   sec.classList.remove("hidden");
-  sec.scrollIntoView({behavior:"smooth", block:"start"});
+  trackAnonymousPageview("#free-result"); sec.scrollIntoView({behavior:"smooth", block:"start"});
 }
 
 /* 공유 */
@@ -920,7 +920,7 @@ $("#share-btn").addEventListener("click", async ()=>{
   catch(e){ toast("주소창의 링크를 복사해 공유해 주세요."); }
 });
 
-/* ---------- 리포트 상품 ---------- */
+/* 익명 클릭 집계: 개인정보 없이 고정 해시만 바꿔 Cloudflare Web Analytics 페이지뷰로 셉니다. */ function trackAnonymousPageview(hash){ try{ history.pushState(null,"",hash); }catch(e){ location.hash=hash; } } $("#product-list").addEventListener("click",e=>{ if(e.target.closest && e.target.closest("a.btn")) trackAnonymousPageview("#paid-click"); }); /* ---------- 리포트 상품 ---------- */
 const PRODUCTS = [
   {name:"2027 신년운세", price:"990원", link:"https://www.groble.im/products/v9DSHN", pages:"A4 약 11~12쪽 · 목차: 십성 정밀 분석 / 대운 흐름 / 2027년 전체 흐름 / 월별 키워드 / 재물·일·관계 / 행운 습관",
    sample:"“2027년은 씨앗을 심는 해예요. 상반기에 시작한 작은 습관이 하반기의 큰 흐름을 바꿉니다.”"},
