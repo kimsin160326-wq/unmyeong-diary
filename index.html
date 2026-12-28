@@ -116,7 +116,51 @@ table.pillars td{background:var(--bg);border:1px solid var(--line);border-radius
 .cta-bonus b{color:var(--ink)}
 .cta-badge{margin:0 0 12px}
 .cta-main{display:block;width:100%;text-align:center}
+#result-report-cta{font-size:1rem;padding:15px 10px;letter-spacing:-.015em;white-space:nowrap}
+#sample-report-cta{font-size:.97rem;padding:14px 10px;letter-spacing:-.015em;white-space:nowrap}
+.cta-fulfill{margin:9px 0 0;text-align:center;font-size:.85rem;font-weight:700;color:var(--ink);line-height:1.45;word-break:keep-all}
 .cta-help{margin:10px 0 0}
+/* ===== 2027 월운 1달 맛보기 + 11달 잠금 ===== */
+.mt2027{margin:0 0 14px;background:linear-gradient(180deg,#FFF9EA 0%,#FBF3DE 100%);border:1px solid var(--line);border-radius:16px;padding:13px 13px 12px}
+.mt2027-kicker{margin:0 0 3px;font-size:.66rem;letter-spacing:.14em}
+.mt2027-title{font-size:1.17rem;line-height:1.36;margin:0 0 10px;word-break:keep-all;letter-spacing:-.01em}
+.mt2027-title em{font-style:normal;color:#8F6A2E;font-size:1.26em;line-height:1;vertical-align:-1px}
+.mt2027-open{background:#FFFDF7;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:0 0 9px}
+.mt2027-god{display:inline-block;background:var(--gold);color:#FFF8E8;font-size:.76rem;font-weight:700;line-height:1.45;padding:1px 8px;border-radius:999px;white-space:nowrap;margin-right:4px;vertical-align:1px}
+.mt2027-meta{margin:0 0 5px;font-size:.74rem;color:var(--muted);line-height:1.5}
+.mt2027-line{margin:0;font-size:.86rem;font-weight:600;color:var(--ink);line-height:1.5;word-break:keep-all}
+.mt2027-locked{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mt2027-locked li{display:flex;align-items:center;gap:4px;background:#F2E8D2;border:1px solid #E3D5B8;border-radius:9px;padding:4px 6px;min-height:28px;overflow:hidden}
+.mt2027-locked .m{flex:none;font-size:.72rem;font-weight:700;color:var(--muted);line-height:1.2}
+.mt2027-locked .fog{flex:1;height:7px;border-radius:999px;background:linear-gradient(90deg,#D5C49E,#E6D8B9);filter:blur(1.1px);opacity:.85}
+.mt2027-locked .lk{flex:none;font-size:.62rem;line-height:1}
+.mt2027-lockline{margin:0;text-align:center;font-size:.79rem;font-weight:700;color:#5A4A35;line-height:1.45;word-break:keep-all}
+/* 샘플 1쪽 미리보기 카드 */
+.sample-card{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:8px 10px;background:#FFFDF7;border:1px solid var(--line);border-radius:14px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 2px 8px rgba(35,38,64,.05);-webkit-tap-highlight-color:transparent}
+.sample-card:hover,.sample-card:focus-visible{border-color:var(--gold)}
+.sample-card img{flex:none;display:block;width:42px;height:auto;border-radius:3px;border:1px solid var(--line);box-shadow:0 2px 6px rgba(35,38,64,.14);background:#fff}
+.sample-card-text{flex:1;min-width:0;line-height:1.32}
+.sample-card-text b{display:block;font-size:.86rem}
+.sample-card-text span{display:block;font-size:.71rem;color:var(--muted);margin-top:1px;word-break:keep-all}
+.sample-card-go{flex:none;font-size:.76rem;font-weight:700;color:var(--accent);white-space:nowrap}
+/* 샘플 1쪽 미리보기 팝업 */
+dialog.sample-pop{width:min(560px,94vw);max-width:min(560px,94vw);max-height:92vh;max-height:92dvh;margin:auto;padding:0;border:none;border-radius:22px;overflow-y:auto;overflow-x:hidden;background:var(--card);color:var(--ink);box-shadow:0 26px 70px rgba(12,18,38,.45);overscroll-behavior:contain}
+dialog.sample-pop::backdrop{background:rgba(15,21,42,.56);backdrop-filter:blur(2px)}
+dialog.sample-pop[open]{animation:vpIn .28s ease-out}
+.sp-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 12px 18px;background:linear-gradient(155deg,#0D1426 0%,#182442 60%,#1E2C50 100%);color:#F7F3E8}
+.sp-kicker{margin:0;font-size:.6rem;letter-spacing:.2em;font-weight:700;color:#E8C47C}
+.sp-top h2{margin:2px 0 0;font-size:1.05rem;line-height:1.3;color:#FFF8E8;word-break:keep-all}
+.sp-top h2 span{display:block;margin-top:2px;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-weight:400;font-size:.72rem;color:#C9D0E4;letter-spacing:0}
+.sp-close{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(247,243,232,.35);background:rgba(13,20,38,.55);color:#F7F3E8;cursor:pointer;display:grid;place-items:center;padding:0}
+.sp-body{padding:12px 14px 14px;display:grid;gap:10px}
+.sp-page{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 8px 22px rgba(12,18,38,.18);background:#fff}
+.sp-toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:.73rem;color:var(--ink);line-height:1.35}
+.sp-toc li{background:#FBF3DE;border:1px solid var(--line);border-radius:9px;padding:5px 8px;display:flex;gap:6px;word-break:keep-all;align-items:baseline}
+.sp-toc b{flex:none;color:#8F6A2E;min-width:22px}
+.sp-note{margin:0;font-size:.74rem;color:var(--muted);line-height:1.5;word-break:keep-all}
+.sp-cta{display:block;width:100%;text-align:center;padding:14px 16px}
+.sp-fulfill{margin:0;text-align:center;font-size:.76rem;font-weight:700;color:var(--ink);line-height:1.4}
+@media(max-width:759px){.sp-page{max-width:232px}.sp-body{gap:8px}}
 .other-reports{margin:14px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
 .other-reports summary{font-size:.8rem;color:var(--muted);font-weight:600;padding:5px 0}
 .other-reports ul{list-style:none;margin:6px 0 4px;padding:0}
@@ -334,9 +378,31 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
       <p class="cta-lead">여기까지는 무료예요. 그런데 정작 궁금한 건 이거 아닌가요?</p>
       <h2 id="reports-h" class="serif cta-headline">2027년, 돈·연애·이직 중 뭐가 먼저 풀리는지, 몇 월에 움직여야 하는지.</h2>
       <p class="cta-desc">신년운세 리포트(990원)에 월별로 정리해 뒀어요. 커피 한 잔보다 싸게, 내년 1년을 미리 보는 거예요.</p>
+
+      <!-- 2027 월운 1달 맛보기 + 11달 잠금: 무료 결과를 계산하면 내 일간 기준으로 채워져요 -->
+      <div class="mt2027 hidden" id="teaser-2027">
+        <p class="sec-kicker mt2027-kicker">2027 월운 맛보기 · 1달 먼저 열어 보기</p>
+        <h3 class="serif mt2027-title">2027년 가장 먼저 풀리는 달은 <em id="teaser-2027-hit">—</em></h3>
+        <div class="mt2027-open">
+          <p class="mt2027-meta"><span class="mt2027-god" id="teaser-2027-god">—</span><span id="teaser-2027-meta"></span></p>
+          <p class="mt2027-line" id="teaser-2027-line"></p>
+        </div>
+        <ul class="mt2027-locked" id="teaser-2027-locked" aria-label="나머지 11달 흐름 — 990원 리포트에서 확인"></ul>
+        <p class="mt2027-lockline">🔒 나머지 11달 흐름 · 조심할 달 · 큰돈/계약 타이밍은 리포트에서 확인</p>
+      </div>
+
       <p class="cta-bonus">결제 시 <b>인도점성술(조티시) 인생 그래프</b>도 보너스로 무료 제작해 드려요.</p>
       <p class="cta-badge"><span class="fox-badge"><img src="/assets/fox-avatar-256.png" alt="" width="30" height="30"><span>운명일기 · 달 타는 여우</span></span></p>
-      <a class="btn gold cta-main" id="result-report-cta" data-anon-event="paid-click" href="https://www.groble.im/products/v9DSHN" target="_blank" rel="noopener">990원 신년 리포트 보기 →</a>
+
+      <!-- 샘플 1쪽 미리보기 (실제 6쪽 리포트 표지 예시) -->
+      <button type="button" class="sample-card" id="sample-report-open" aria-haspopup="dialog">
+        <img src="/sample-2027-p1.png" alt="" width="42" height="59" loading="lazy">
+        <span class="sample-card-text"><b>샘플 1쪽 미리보기</b><span>실제 6쪽 PDF의 표지 예시</span></span>
+        <span class="sample-card-go">펼쳐 보기 →</span>
+      </button>
+
+      <a class="btn gold cta-main" id="result-report-cta" data-anon-event="paid-click" href="https://www.groble.im/products/v9DSHN" target="_blank" rel="noopener">내 2027년 월별 흐름 받기 · 990원 →</a>
+      <p class="cta-fulfill">6쪽 PDF 리포트 · 결제 후 이메일 발송 (최대 3일 이내, 주말 포함)</p>
       <p class="help cta-help">그로블 상품 페이지로 이동해요.</p>
       <details class="other-reports">
         <summary>평생 종합(4,900원)·연애·재물·직장·<wbr><span style="white-space:nowrap">궁합도 있어요</span></summary>
@@ -418,6 +484,31 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
         <button type="button" class="vp-linkbtn" id="vedic-popup-hide-today">오늘 하루 안 보기</button>
       </div>
     </div>
+  </div>
+</dialog>
+<dialog id="sample-dialog" class="sample-pop" aria-labelledby="sample-dialog-title">
+  <div class="sp-top">
+    <div>
+      <p class="sp-kicker">REPORT SAMPLE · 2027 NEW YEAR</p>
+      <h2 id="sample-dialog-title">샘플 1쪽 미리보기<span>실제 6쪽 PDF의 표지 예시</span></h2>
+    </div>
+    <button type="button" class="sp-close" id="sample-dialog-close" aria-label="닫기 (X)">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="sp-body">
+    <img class="sp-page" src="/sample-2027-p1.png" alt="2027 신년운세 리포트 샘플 1쪽 표지 — 경(庚) 일간·갑진 대운 예시" width="1490" height="2105">
+    <ol class="sp-toc" aria-label="6쪽 구성">
+      <li><b>1쪽</b><span>표지 · 일간·대운</span></li>
+      <li><b>2쪽</b><span>2027년 큰 그림</span></li>
+      <li><b>3쪽</b><span>계절별 흐름·연애</span></li>
+      <li><b>4쪽</b><span>월별 키워드·재물</span></li>
+      <li><b>5쪽</b><span>진로·타이밍</span></li>
+      <li><b>6쪽</b><span>조심할 시기·조언</span></li>
+    </ol>
+    <p class="sp-note">표지의 일간·대운과 문구는 예시로 바꿔 보여 드려요. 결제하시면 내 일간·대운에 맞춰 만든 6쪽 PDF를 이메일로 보내 드려요.</p>
+    <a class="btn gold sp-cta" id="sample-report-cta" href="https://www.groble.im/products/v9DSHN" target="_blank" rel="noopener" data-anon-event="paid-click">내 2027년 월별 흐름 받기 · 990원 →</a>
+    <p class="sp-fulfill">6쪽 PDF 리포트 · 결제 후 이메일 발송 (최대 3일 이내, 주말 포함)</p>
   </div>
 </dialog>
 <dialog id="modal" aria-labelledby="modal-title">
@@ -910,6 +1001,50 @@ function josa(word, withBatchim, withoutBatchim){
   return (code-0xAC00)%28 !== 0 ? withBatchim : withoutBatchim;
 }
 
+/* ============================================================
+   2027 월운 맛보기 (무료 결과 끝 990원 CTA 위)
+   - 2027년 달력 달마다 그 달의 절기월(15일 정오 기준, calcChart의 월건)을 구해
+     내 일간과의 십성(tenGodOf)으로 그 달의 결을 읽어요.
+   - '열리는 달'(식신·상관·정재·편재·정관·정인) 중 가장 먼저 오는 달 1개만 공개하고
+     나머지 11달은 잠금 표시로 둡니다. 미래를 단정하지 않는 따뜻한 한 줄만 씁니다.
+   ============================================================ */
+const FLOW_2027_OPEN = ["식신","상관","정재","편재","정관","정인"];
+const FLOW_2027_LINE = {
+  식신:"표현과 아이디어가 자연스럽게 흘러나오는 달 — 해보고 싶던 것을 꺼내 보기 좋아요.",
+  상관:"재능이 밖으로 드러나는 달 — 새로운 시도를 가볍게 시작해 보기 좋아요.",
+  편재:"활동과 기회의 폭이 넓어지는 달 — 사람과 정보를 만나기 좋은 흐름이에요.",
+  정재:"현실적인 성과와 수입이 차곡차곡 쌓이기 좋은 달이에요.",
+  정관:"약속과 책임이 자리로 이어지는 달 — 맡은 일을 반듯하게 마무리하기 좋아요.",
+  정인:"배움과 문서, 도움이 함께 오는 달 — 준비해 둔 것을 꺼내 보기 좋아요.",
+  비견:"내 기준과 페이스가 또렷해지는 달이에요.",
+  겁재:"경쟁과 지출을 한 번 점검해 보면 좋은 달이에요.",
+  편관:"책임이 무거워지는 만큼 선택과 집중이 필요한 달이에요.",
+  편인:"생각이 깊어지는 달 — 떠오른 생각을 기록해 두기 좋아요."
+};
+function flow2027Of(dayStem){
+  const rows = [];
+  for(let m=1;m<=12;m++){
+    const ch = calcChart(2027, m, 15, 12, 0); // 매달 15일 정오 → 그 달의 절기월 월건
+    const god = tenGodOf(dayStem, ch.month.stem);
+    rows.push({month:m, label:ch.month.label, stemH:ch.month.stemH, branchH:ch.month.branchH, god,
+               open:FLOW_2027_OPEN.indexOf(god) !== -1});
+  }
+  return rows;
+}
+function renderTeaser2027(dayStem, dayStemH){
+  const box = $("#teaser-2027");
+  if(!box) return;
+  const rows = flow2027Of(dayStem);
+  const hit = rows.find(r=>r.open) || rows[0];
+  $("#teaser-2027-hit").textContent = hit.month + "월";
+  $("#teaser-2027-god").textContent = hit.god;
+  $("#teaser-2027-meta").textContent = `${hit.label}월(${hit.stemH}${hit.branchH}月) · 내 일간 ${dayStem}(${dayStemH}) 기준`;
+  $("#teaser-2027-line").textContent = FLOW_2027_LINE[hit.god];
+  $("#teaser-2027-locked").innerHTML = rows.filter(r=>r!==hit).map(r=>
+    `<li aria-label="${r.month}월 — 리포트에서 확인"><span class="m">${r.month}월</span><span class="fog" aria-hidden="true"></span><span class="lk" aria-hidden="true">🔒</span></li>`).join("");
+  box.classList.remove("hidden");
+}
+
 function renderResult(y,m,d,hour,minute,noTime,gender,direction){
   const c = calcChart(y,m,d,hour,minute);
   const cols = [c.hour,c.day,c.month,c.year];
@@ -932,6 +1067,7 @@ function renderResult(y,m,d,hour,minute,noTime,gender,direction){
     "절기 계산은 알려진 입절 시각과 수 분 오차가 있을 수 있어요.";
 
   const stem = c.day.stem, info = ILGAN[stem];
+  renderTeaser2027(stem, c.day.stemH);
   $("#ilgan-title").textContent = `내 일간은 ${stem}(${c.day.stemH}), ${info.symbol}${josa(info.symbol,"이에요","예요")}`;
   $("#ilgan-desc").textContent = info.oneline;
   $("#ilgan-sections").innerHTML = [
@@ -1201,7 +1337,7 @@ $("#share-card-btn").addEventListener("click", async ()=>{
 /* 익명 집계: 생년월일 등 개인정보 없이 고정 이벤트명만 가상 경로와 쿼리(?event=...)로 바꿔 Cloudflare Web Analytics SPA 페이지뷰로 셉니다. 해시만 바꾸면 페이지뷰가 발생하지 않고 쿼리만으로는 Path에서 구분되지 않을 수 있어 /event/free-start, /event/free-result, /event/paid-click 경로를 함께 씁니다. */ const ANON_EVENTS=new Set(["free-start","free-result","paid-click"]); const anonBasePath=(location.pathname.replace(/\/event\/(free-start|free-result|paid-click)\/?$/,"/")||"/"); if(/\/event\/(free-start|free-result|paid-click)\/?$/.test(location.pathname)){try{history.replaceState(null,"",anonBasePath);}catch(e){}} function trackAnonymousPageview(event){if(!ANON_EVENTS.has(event))return;try{const base=anonBasePath.endsWith("/")?anonBasePath.slice(0,-1):anonBasePath;history.pushState({anonEvent:event},"",base+"/event/"+event+"?event="+event);}catch(e){}} document.addEventListener("click",function(e){const a=e.target.closest&&e.target.closest("#product-list a.btn[href], a[data-anon-event]");if(!a)return;const ev=a.dataset.anonEvent||"paid-click";if(ANON_EVENTS.has(ev))trackAnonymousPageview(ev);},true);
 /* 무료 시작: 생년월일 폼에 처음 상호작용(focusin/input/change)할 때 페이지 로드당 최대 1회만 익명 이벤트를 보냅니다(입력값·개인정보 미포함). */ let freeStartSent=false; (function(){const birthForm=document.getElementById("birth-form"); if(!birthForm)return; const fireFreeStart=function(){ if(freeStartSent)return; freeStartSent=true; trackAnonymousPageview("free-start"); }; ["focusin","input","change"].forEach(function(t){ birthForm.addEventListener(t,fireFreeStart,true); }); })();
 const PRODUCTS = [
-  {name:"2027 신년운세", price:"990원", link:"https://www.groble.im/products/v9DSHN", pages:"A4 약 11~12쪽 · 목차: 십성 정밀 분석 / 대운 흐름 / 2027년 전체 흐름 / 월별 키워드 / 재물·일·관계 / 행운 습관",
+  {name:"2027 신년운세", price:"990원", link:"https://www.groble.im/products/v9DSHN", pages:"A4 6쪽 · 목차: 2027년 큰 그림 / 계절별 흐름 / 월별 키워드 / 연애·결혼 / 재물 / 진로 / 실천 조언",
    sample:"“2027년은 씨앗을 심는 해예요. 상반기에 시작한 작은 습관이 하반기의 큰 흐름을 바꿉니다.”"},
   {name:"연애·결혼운", price:"1,990원", link:"https://www.groble.im/products/ax6GpJ", pages:"A4 약 8쪽 · 목차: 나의 연애 성향 / 끌리는 상대의 결 / 관계가 깊어지는 시기 / 소통 조언",
    sample:"“당신은 천천히 데워지는 사람이에요. 서두르지 않는 관계에서 가장 빛납니다.”"},
@@ -1283,6 +1419,18 @@ if(vedicPopup){
   if(!vedicPopupHiddenToday()) window.setTimeout(()=>{
     if(typeof vedicPopup.showModal === "function" && !vedicPopup.open) vedicPopup.showModal();
   }, 450);
+}
+
+/* ---------- 샘플 1쪽 미리보기 팝업 ---------- */
+const sampleDialog = document.getElementById("sample-dialog");
+const sampleOpen = document.getElementById("sample-report-open");
+if(sampleDialog && sampleOpen){
+  sampleOpen.addEventListener("click", ()=>{
+    if(typeof sampleDialog.showModal === "function") sampleDialog.showModal();
+  });
+  const sampleClose = document.getElementById("sample-dialog-close");
+  if(sampleClose) sampleClose.addEventListener("click", ()=>sampleDialog.close());
+  sampleDialog.addEventListener("click", e=>{ if(e.target === sampleDialog) sampleDialog.close(); });
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b0972158a384c919eaa2396b0a3247a", "spa": true}'></script><!-- End Cloudflare Web Analytics --> </body>
