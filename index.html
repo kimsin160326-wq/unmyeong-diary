@@ -54,10 +54,12 @@ nav a{margin-left:16px;color:var(--ink);text-decoration:none;font-size:.95rem;pa
 @keyframes foxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.hero-mascot,.hero-deco span{animation:none}}
 .kicker{letter-spacing:.25em;font-size:.75rem;color:var(--gold);font-weight:700;margin:10px 0 8px}
-.hero .kicker{color:var(--gold);margin:10px 0 8px}
+.hero .kicker{color:var(--gold);margin:10px 0 8px;letter-spacing:.1em;font-size:.8rem;word-break:keep-all}
 .hero .note{margin:.9em 0 0;word-break:keep-all}
-.hero h1{font-size:2.4rem;margin:.2em 0;line-height:1.25}
-.hero p{color:var(--muted);margin:.4em 0 1.4em}
+.hero h1{font-size:2.4rem;margin:.2em 0;line-height:1.25;word-break:keep-all}
+.hero p{color:var(--muted);margin:.4em 0 1.4em;word-break:keep-all}
+.br-sm{display:none}
+@media(max-width:520px){.br-sm{display:inline}}
 .btn{display:inline-block;background:var(--ink);color:#FFF8E8;border:none;border-radius:999px;
   padding:16px 32px;font-size:1.05rem;font-weight:700;cursor:pointer;text-decoration:none;min-height:52px}
 .btn:hover{background:#343861}
@@ -105,13 +107,24 @@ table.pillars td{background:var(--bg);border:1px solid var(--line);border-radius
 .pillar-list li{padding:10px 0;border-bottom:1px dashed var(--line)}
 .pillar-list li:last-child{border-bottom:none}
 .pillar-list strong{color:var(--ink)}
-.products{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:640px){.products{grid-template-columns:1fr 1fr}}
-.product{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
-.product h3{margin:.1em 0;font-size:1.2rem}
-.price{font-size:1.35rem;font-weight:800;color:var(--accent)}
-.product ul{margin:10px 0;padding-left:20px;color:var(--muted);font-size:.93rem;flex:1}
-.sample{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:.92rem;color:var(--muted);margin:10px 0}
+/* 단일 대표 CTA 블록 (무료 결과 끝 990원 신년 리포트 1버튼) */
+.cta-block{text-align:left}
+.cta-lead{font-size:.98rem;color:var(--muted);margin:.2em 0 .35em;word-break:keep-all}
+.cta-headline{font-size:1.5rem;line-height:1.42;margin:.1em 0 .55em;word-break:keep-all;letter-spacing:-.01em}
+.cta-desc{color:var(--ink);margin:0 0 14px;word-break:keep-all}
+.cta-bonus{font-size:.88rem;color:var(--muted);margin:0 0 12px;background:#FBF3DE;border-left:3px solid var(--gold);border-radius:8px;padding:8px 12px;word-break:keep-all}
+.cta-bonus b{color:var(--ink)}
+.cta-badge{margin:0 0 12px}
+.cta-main{display:block;width:100%;text-align:center}
+.cta-help{margin:10px 0 0}
+.other-reports{margin:14px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.other-reports summary{font-size:.8rem;color:var(--muted);font-weight:600;padding:5px 0}
+.other-reports ul{list-style:none;margin:6px 0 4px;padding:0}
+.other-reports li{padding:9px 0;border-top:1px dashed var(--line);font-size:.9rem;line-height:1.45}
+.other-reports li:first-child{border-top:none}
+.other-reports a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.other-reports .other-meta{display:inline-block;color:var(--muted);font-size:.82rem;margin-left:6px}
+.other-reports .other-desc{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
 .badge{display:inline-block;background:#EFE4CB;color:var(--muted);border-radius:999px;
   padding:4px 12px;font-size:.8rem;font-weight:700}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
@@ -222,10 +235,10 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
       <div class="hero-mascot-wrap">
         <img class="hero-mascot" src="/assets/logo-emblem.png" alt="초승달 위에 누워 일기를 읽는 달 타는 여우와 운명일기 로고" width="640" height="640" fetchpriority="high">
       </div>
-      <p class="kicker">YOUR STORY, YOUR STARS</p>
-      <h1>나를 알아가는<br>작은 시간.</h1>
-      <p>태어난 날의 상징에서 발견하는<br>나만의 이야기와 새로운 시선.</p>
-      <a class="btn" href="#birth">무료로 내 사주 알아보기 →</a>
+      <p class="kicker">돈 · 연애 · 이직, 2027년 먼저 풀릴 것</p>
+      <h1>내년엔 뭐가 먼저 <br>풀릴까?</h1>
+      <p>생년월일만 넣으면 30초. 내 일간으로 보는 <br class="br-sm">2027년 흐름, 무료로 확인해요.</p>
+      <a class="btn" href="#birth">30초 무료로 확인하기 →</a>
       <p class="note">이름·전화번호 없이 시작 · 입력값은 서버로 보내지 않고 이 브라우저 안에서만 계산해요</p>
       <div class="ornament" aria-hidden="true">✦ ☾ ✦</div>
     </div>
@@ -312,23 +325,24 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
       </div>
       <p class="help">공유 링크와 요약 카드에는 생년월일이 포함되지 않아요. 결과는 이 화면에서만 보여요.</p>
     </div>
-    <div class="card">
-      <p class="sec-kicker">NEXT · 990원 맞춤 리포트</p>
-      <h3 class="serif">2027년, 내 사주를 더 깊이 읽고 싶다면</h3>
-      <p class="help">십성 정밀 분석과 대운·월별 흐름을 담은 2027 신년운세 리포트를 지금 만나 보세요.</p>
-      <p class="help" style="margin:0 0 12px">결제 시 <b>인도점성술(조티시) 인생 그래프</b>도 보너스로 무료 제작해 드려요.</p>
-      <p style="margin:0 0 12px"><span class="fox-badge"><img src="/assets/fox-avatar-256.png" alt="" width="30" height="30"><span>운명일기 · 달 타는 여우</span></span></p>
-      <a class="btn gold" id="result-report-cta" data-anon-event="paid-click" href="https://www.groble.im/products/v9DSHN" target="_blank" rel="noopener" style="width:100%;text-align:center">990원 맞춤 리포트 보러 가기</a>
-      <p class="help" style="margin-top:12px">그로블 상품 페이지로 이동해요. 다른 리포트는 <a href="#reports">03 리포트 섹션</a>에서 볼 수 있어요.</p>
-    </div>
     <canvas id="share-card-canvas" width="1080" height="1350" class="hidden" aria-hidden="true"></canvas>
   </section>
 
   <section id="reports" class="wrap" aria-labelledby="reports-h">
-    <p class="sec-kicker">03 / FIND YOUR STORY</p>
-    <h2 id="reports-h">더 깊이 알고 싶은 이야기</h2>
-    <p class="help">지금의 고민에 맞는 리포트를 골라 보세요. <strong>모든 리포트를 지금 바로 구매</strong>하실 수 있어요. 분량·목차·샘플을 미리 확인해 보세요.</p>
-    <div class="products" id="product-list"></div>
+    <div class="card cta-block">
+      <p class="sec-kicker">NEXT · 990원 신년운세 리포트</p>
+      <p class="cta-lead">여기까지는 무료예요. 그런데 정작 궁금한 건 이거 아닌가요?</p>
+      <h2 id="reports-h" class="serif cta-headline">2027년, 돈·연애·이직 중 뭐가 먼저 풀리는지, 몇 월에 움직여야 하는지.</h2>
+      <p class="cta-desc">신년운세 리포트(990원)에 월별로 정리해 뒀어요. 커피 한 잔보다 싸게, 내년 1년을 미리 보는 거예요.</p>
+      <p class="cta-bonus">결제 시 <b>인도점성술(조티시) 인생 그래프</b>도 보너스로 무료 제작해 드려요.</p>
+      <p class="cta-badge"><span class="fox-badge"><img src="/assets/fox-avatar-256.png" alt="" width="30" height="30"><span>운명일기 · 달 타는 여우</span></span></p>
+      <a class="btn gold cta-main" id="result-report-cta" data-anon-event="paid-click" href="https://www.groble.im/products/v9DSHN" target="_blank" rel="noopener">990원 신년 리포트 보기 →</a>
+      <p class="help cta-help">그로블 상품 페이지로 이동해요.</p>
+      <details class="other-reports">
+        <summary>평생 종합(4,900원)·연애·재물·직장·<wbr><span style="white-space:nowrap">궁합도 있어요</span></summary>
+        <ul id="product-list"></ul>
+      </details>
+    </div>
   </section>
 
   <section class="wrap" aria-labelledby="how-h">
@@ -357,7 +371,7 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
     </details>
     <details>
       <summary>리포트는 언제 살 수 있나요?</summary>
-      <p>유료 리포트는 <a href="#reports">03 리포트 섹션</a>의 그로블 링크에서 <strong>지금 바로 구매</strong>할 수 있어요. 2027 신년운세 990원 리포트를 비롯한 맞춤 리포트의 가격과 구성은 리포트 카드에서 확인해 주세요.</p>
+      <p>유료 리포트는 <a href="#reports">리포트 섹션</a>의 그로블 링크에서 <strong>지금 바로 구매</strong>할 수 있어요. 대표 상품은 2027 신년운세 990원 리포트이고, 평생 종합(4,900원)·연애·재물·직장·궁합 리포트는 리포트 섹션의 ‘평생 종합…’ 목록을 펼쳐 확인할 수 있어요.</p>
     </details>
   </section>
 </main>
@@ -1199,14 +1213,12 @@ const PRODUCTS = [
   {name:"평생 종합사주", price:"4,900원", link:"https://www.groble.im/products/WsGKvT", pages:"A4 약 16쪽 · 목차: 사주팔자 전체 해석 / 대운 흐름 / 성격·재물·관계·건강 습관 / 인생 키워드",
    sample:"“당신의 사주는 큰 산의 결이에요. 흔들리지 않는 중심이 인생의 가장 큰 자산입니다.”"}
 ];
-$("#product-list").innerHTML = PRODUCTS.map(p=>`
-  <article class="product">
-    <h3>${p.name}</h3>
-    <p class="price">${p.price}${p.link?"":' <span class="badge">결제 준비 중</span>'}</p>
-    <ul><li>${p.pages}</li><li>${p.link?"그로블 상품 페이지에서 구매할 수 있어요":"결제 연동 후 이메일·복구코드로 결과 수령 예정"}</li></ul>
-    <p class="sample">샘플 문구<br>${p.sample}</p>
-    ${p.link?'<a class="btn" href="'+p.link+'" target="_blank" rel="noopener">'+p.price+'에 리포트 받기</a>':'<button type="button" class="btn" disabled aria-disabled="true">결제 준비 중이라 아직 구매할 수 없어요</button>'}
-  </article>`).join("");
+/* 대표 990원 신년운세(첫 항목)는 상단 단일 버튼으로 노출하고, 나머지 5종은 접어 둔 보조 목록으로 유지 */
+$("#product-list").innerHTML = PRODUCTS.slice(1).map(p=>`
+  <li>
+    <a href="${p.link}" target="_blank" rel="noopener" data-anon-event="paid-click">${p.name}</a><span class="other-meta">${p.price} · ${p.pages.split(" · ")[0]}</span>
+    <span class="other-desc">${p.pages.split(" · ").slice(1).join(" · ")}</span>
+  </li>`).join("");
 
 /* ---------- 약관 모달 ---------- */
 const MODALS = {
