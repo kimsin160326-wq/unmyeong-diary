@@ -22,7 +22,8 @@
   --radius:20px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+#birth,#result,#reports{scroll-margin-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   line-height:1.6;-webkit-text-size-adjust:100%}
@@ -81,7 +82,11 @@ input,select{width:100%;padding:14px;font-size:1rem;border:1.5px solid var(--lin
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:14px 0}
 .check input{width:22px;height:22px;min-height:22px;margin-top:3px;flex:none}
 .help{font-size:.87rem;color:var(--muted)}
-.error{color:#9B2C2C;font-weight:700;min-height:1.4em}
+.error{color:#9B2C2C;font-weight:700;min-height:1.4em;margin:8px 0 4px}
+details.form-more{margin:14px 0 0;padding:8px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+details.form-more summary{font-size:.88rem;color:var(--muted);font-weight:700;padding:6px 0}
+details.form-more label{margin:14px 0 6px}
+details.form-more .help{margin:8px 0 2px}
 table.pillars{width:100%;border-collapse:separate;border-spacing:6px;text-align:center}
 table.pillars th{font-size:.85rem;color:var(--muted);font-weight:600}
 table.pillars td{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 4px}
@@ -154,6 +159,8 @@ dialog.sample-pop[open]{animation:vpIn .28s ease-out}
 .sp-close{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(247,243,232,.35);background:rgba(13,20,38,.55);color:#F7F3E8;cursor:pointer;display:grid;place-items:center;padding:0}
 .sp-body{padding:12px 14px 14px;display:grid;gap:10px}
 .sp-page{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 8px 22px rgba(12,18,38,.18);background:#fff}
+.sp-page-link{display:block;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.sp-zoom{margin:0;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.4;word-break:keep-all}
 .sp-toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:.73rem;color:var(--ink);line-height:1.35}
 .sp-toc li{background:#FBF3DE;border:1px solid var(--line);border-radius:9px;padding:5px 8px;display:flex;gap:6px;word-break:keep-all;align-items:baseline}
 .sp-toc b{flex:none;color:#8F6A2E;min-width:22px}
@@ -188,6 +195,11 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
 .hs b{color:var(--accent)}
 .daeun-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 @media(max-width:520px){.daeun-grid{grid-template-columns:repeat(2,1fr)}}
+.daeun-ask{grid-column:1/-1;background:var(--bg);border:1px dashed var(--gold);border-radius:14px;padding:14px 12px;text-align:center}
+.daeun-ask p{margin:0 0 10px;font-size:.86rem;color:var(--muted);line-height:1.5;word-break:keep-all}
+.daeun-ask-btns{display:flex;gap:10px;justify-content:center}
+.daeun-ask-btns button{flex:1;max-width:160px;min-height:48px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.daeun-ask-btns button:active{background:#EFE4CB}
 .daeun-cell{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
 .daeun-cell.current{border:2px solid var(--gold);background:#FBF3DE}
 .daeun-cell .age{font-size:.8rem;color:var(--muted);display:block}
@@ -301,7 +313,7 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
           <input type="time" id="birth-time" name="birth-time">
         </div>
         <div>
-          <label for="gender">성별 (대운 방향 자동 판정용, 선택)</label>
+          <label for="gender">성별 (대운 흐름 계산용)</label>
           <select id="gender" name="gender">
             <option value="">선택하지 않음</option>
             <option value="female">여성</option>
@@ -309,20 +321,23 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
           </select>
         </div>
       </div>
-      <label for="direction">대운 방향 직접 선택 (선택)</label>
-      <select id="direction" name="direction">
-        <option value="">자동 판정 (성별 + 년간 음양)</option>
-        <option value="forward">순행으로 직접 지정</option>
-        <option value="backward">역행으로 직접 지정</option>
-      </select>
-      <p class="help">대운 방향을 직접 지정하면 자동 판정보다 직접 선택을 우선해요. 두 판정이 다르면 결과 화면에 그 사실을 표시해요.</p>
       <label class="check" for="time-unknown">
         <input type="checkbox" id="time-unknown">
         <span>출생시간을 몰라요 (시주를 제외하고 계산해요)</span>
       </label>
-      <p class="help">계산 기준: 입력한 날짜·시각을 <strong>한국시간(KST, UTC+9)</strong>으로 보고 계산해요. 년주는 입춘, 월주는 12절기의 입절 시각을 태양 황경 천문 계산으로 구해 나눠요(알려진 절기 시각과 대조 시 수 분 수준의 오차가 있을 수 있어, 입절 시각 전후 약 15분 이내 출생은 경계가 달라질 수 있어요). 일주는 자정(0시) 기준이라 23시 출생도 그날의 일주를 쓰고 시주만 자시로 잡아요(23시에 다음 날 일주로 넘기는 만세력과는 다를 수 있어요). 해외에서 태어났다면 출생 시각을 한국시간으로 환산해 입력해 주세요. 음력·윤달 날짜는 입력할 수 없으니 양력으로 변환해 입력해 주세요.</p>
       <p class="error" id="form-error" role="alert"></p>
       <button type="submit" class="btn gold" style="width:100%">내 사주팔자 보기</button>
+      <details class="form-more">
+        <summary>계산 기준·대운 옵션 보기</summary>
+        <label for="direction">대운 방향 직접 선택 (선택)</label>
+        <select id="direction" name="direction">
+          <option value="">자동 판정 (성별 + 년간 음양)</option>
+          <option value="forward">순행으로 직접 지정</option>
+          <option value="backward">역행으로 직접 지정</option>
+        </select>
+        <p class="help">대운 방향을 직접 지정하면 자동 판정보다 직접 선택을 우선해요. 두 판정이 다르면 결과 화면에 그 사실을 표시해요.</p>
+        <p class="help">계산 기준: 입력한 날짜·시각을 <strong>한국시간(KST, UTC+9)</strong>으로 보고 계산해요. 년주는 입춘, 월주는 12절기의 입절 시각을 태양 황경 천문 계산으로 구해 나눠요(알려진 절기 시각과 대조 시 수 분 수준의 오차가 있을 수 있어, 입절 시각 전후 약 15분 이내 출생은 경계가 달라질 수 있어요). 일주는 자정(0시) 기준이라 23시 출생도 그날의 일주를 쓰고 시주만 자시로 잡아요(23시에 다음 날 일주로 넘기는 만세력과는 다를 수 있어요). 해외에서 태어났다면 출생 시각을 한국시간으로 환산해 입력해 주세요. 음력·윤달 날짜는 입력할 수 없으니 양력으로 변환해 입력해 주세요.</p>
+      </details>
     </form>
   </section>
 
@@ -402,8 +417,8 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
       </button>
 
       <a class="btn gold cta-main" id="result-report-cta" data-anon-event="paid-click" href="https://www.groble.im/products/v9DSHN" target="_blank" rel="noopener">내 2027년 월별 흐름 받기 · 990원 →</a>
-      <p class="cta-fulfill">6쪽 PDF 리포트 · 결제 후 이메일 발송 (최대 3일 이내, 주말 포함)</p>
-      <p class="help cta-help">그로블 상품 페이지로 이동해요.</p>
+      <p class="cta-fulfill">6쪽 PDF 리포트 · 보통 결제 당일, 늦어도 3일 이내 전달</p>
+      <p class="help cta-help">그로블 로그인(카카오·네이버·구글) 후 결제 · 결제 직후 생년월일(양력)·시간을 한 번 더 입력하면 제작이 시작돼요.</p>
       <details class="other-reports">
         <summary>평생 종합(4,900원)·연애·재물·직장·<wbr><span style="white-space:nowrap">궁합도 있어요</span></summary>
         <ul id="product-list"></ul>
@@ -497,7 +512,8 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
     </button>
   </div>
   <div class="sp-body">
-    <img class="sp-page" src="/sample-2027-p1.png" alt="2027 신년운세 리포트 샘플 1쪽 표지 — 경(庚) 일간·갑진 대운 예시" width="1490" height="2105">
+    <a class="sp-page-link" href="/sample-2027-p1.png" target="_blank" rel="noopener" aria-label="샘플 1쪽 표지 이미지 원본 크기로 크게 보기"><img class="sp-page" src="/sample-2027-p1.png" alt="2027 신년운세 리포트 샘플 1쪽 표지 — 경(庚) 일간·갑진 대운 예시" width="1490" height="2105"></a>
+    <p class="sp-zoom">이미지를 누르면 원본 크기로 크게 볼 수 있어요</p>
     <ol class="sp-toc" aria-label="6쪽 구성">
       <li><b>1쪽</b><span>표지 · 일간·대운</span></li>
       <li><b>2쪽</b><span>2027년 큰 그림</span></li>
@@ -508,7 +524,7 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
     </ol>
     <p class="sp-note">표지의 일간·대운과 문구는 예시로 바꿔 보여 드려요. 결제하시면 내 일간·대운에 맞춰 만든 6쪽 PDF를 이메일로 보내 드려요.</p>
     <a class="btn gold sp-cta" id="sample-report-cta" href="https://www.groble.im/products/v9DSHN" target="_blank" rel="noopener" data-anon-event="paid-click">내 2027년 월별 흐름 받기 · 990원 →</a>
-    <p class="sp-fulfill">6쪽 PDF 리포트 · 결제 후 이메일 발송 (최대 3일 이내, 주말 포함)</p>
+    <p class="sp-fulfill">6쪽 PDF 리포트 · 보통 결제 당일, 늦어도 3일 이내 전달</p>
   </div>
 </dialog>
 <dialog id="modal" aria-labelledby="modal-title">
@@ -976,6 +992,7 @@ runSelfTests();
 /* ---------- 화면 ---------- */
 const $ = s => document.querySelector(s);
 let lastResult = null;
+let lastSubmit = null;
 const form = $("#birth-form"), err = $("#form-error");
 $("#time-unknown").addEventListener("change", e=>{
   $("#birth-time").disabled = e.target.checked;
@@ -992,7 +1009,17 @@ form.addEventListener("submit", e=>{
   const timeVal = $("#birth-time").value;
   let hour = null, minute = 0;
   if(!unknown && timeVal){ const t = timeVal.split(":").map(Number); hour = t[0]; minute = t[1]||0; }
-  renderResult(y,m,d,hour,minute,unknown||!timeVal,$("#gender").value,$("#direction").value);
+  const noTime = unknown || !timeVal;
+  lastSubmit = {y,m,d,hour,minute,noTime};
+  renderResult(y,m,d,hour,minute,noTime,$("#gender").value,$("#direction").value);
+});
+/* 대운 흐름 빈 안내의 원탭 성별 버튼: 고르면 같은 입력으로 결과만 바로 다시 계산 */
+$("#daeun-grid").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-gender-pick]");
+  if(!btn || !lastSubmit) return;
+  const g = btn.dataset.genderPick;
+  $("#gender").value = g;
+  renderResult(lastSubmit.y,lastSubmit.m,lastSubmit.d,lastSubmit.hour,lastSubmit.minute,lastSubmit.noTime,g,$("#direction").value,true);
 });
 
 function josa(word, withBatchim, withoutBatchim){
@@ -1045,7 +1072,7 @@ function renderTeaser2027(dayStem, dayStemH){
   box.classList.remove("hidden");
 }
 
-function renderResult(y,m,d,hour,minute,noTime,gender,direction){
+function renderResult(y,m,d,hour,minute,noTime,gender,direction,fromRecompute){
   const c = calcChart(y,m,d,hour,minute);
   const cols = [c.hour,c.day,c.month,c.year];
   const hsHtml = branch => hiddenStemsOf(branch)
@@ -1121,8 +1148,15 @@ function renderResult(y,m,d,hour,minute,noTime,gender,direction){
   const flowEl = $("#daeun-flow");
   if(!du){
     $("#daeun-note").textContent =
-      "성별을 선택하거나 대운 방향을 직접 지정하면 대운 흐름을 계산해 드려요. (자동 판정: 양년 남성·음년 여성은 순행, 그 반대는 역행)";
-    $("#daeun-grid").innerHTML = "";
+      "대운 방향은 성별과 년간 음양으로 정해요. (양년 남성·음년 여성은 순행, 그 반대는 역행)";
+    $("#daeun-grid").innerHTML =
+      `<div class="daeun-ask">` +
+        `<p>성별만 고르면 대운 8구간 흐름을 바로 채워 드려요.</p>` +
+        `<div class="daeun-ask-btns">` +
+          `<button type="button" data-gender-pick="female">여성</button>` +
+          `<button type="button" data-gender-pick="male">남성</button>` +
+        `</div>` +
+      `</div>`;
     flowEl.classList.add("hidden"); flowEl.textContent = "";
   } else {
     const dirName = du.direction==="forward" ? "순행" : "역행";
@@ -1195,7 +1229,10 @@ function renderResult(y,m,d,hour,minute,noTime,gender,direction){
   };
   const sec = $("#result");
   sec.classList.remove("hidden");
-  trackAnonymousPageview("free-result"); sec.scrollIntoView({behavior:"smooth", block:"start"});
+  if(!fromRecompute){
+    trackAnonymousPageview("free-result"); sec.scrollIntoView({behavior:"smooth", block:"start"});
+    scheduleVedicPopup(2500);
+  }
 }
 
 /* 공유 */
@@ -1394,7 +1431,7 @@ document.querySelectorAll("[data-modal]").forEach(btn=>{
 $("#modal-close").addEventListener("click", ()=>modal.close());
 modal.addEventListener("click", e=>{ if(e.target===modal) modal.close(); });
 
-/* ---------- 인도점성술 보너스 팝업 (하루 한 번 숨김) ---------- */
+/* ---------- 인도점성술 보너스 팝업 (무료 결과가 나온 뒤에만, 하루 한 번 숨김) ---------- */
 const vedicPopup = document.getElementById("vedic-popup");
 const VEDIC_HIDE_KEY = "unmyeong_vedic_popup_hide_date";
 function kstTodayKey(){
@@ -1403,6 +1440,15 @@ function kstTodayKey(){
 }
 function vedicPopupHiddenToday(){
   try{ return localStorage.getItem(VEDIC_HIDE_KEY) === kstTodayKey(); }catch(e){ return false; }
+}
+let vedicPopupScheduled = false;
+function scheduleVedicPopup(delay){
+  if(!vedicPopup || vedicPopupScheduled || vedicPopupHiddenToday()) return;
+  vedicPopupScheduled = true;
+  window.setTimeout(()=>{
+    if(typeof vedicPopup.showModal === "function" && !vedicPopup.open
+       && !(sampleDialog && sampleDialog.open) && !modal.open) vedicPopup.showModal();
+  }, delay);
 }
 if(vedicPopup){
   let hideToday = false;
@@ -1416,9 +1462,6 @@ if(vedicPopup){
     if(hideToday){ try{ localStorage.setItem(VEDIC_HIDE_KEY, kstTodayKey()); }catch(e){} }
   });
   vedicPopup.addEventListener("click", e=>{ if(e.target === vedicPopup) vedicPopup.close(); });
-  if(!vedicPopupHiddenToday()) window.setTimeout(()=>{
-    if(typeof vedicPopup.showModal === "function" && !vedicPopup.open) vedicPopup.showModal();
-  }, 450);
 }
 
 /* ---------- 샘플 1쪽 미리보기 팝업 ---------- */
