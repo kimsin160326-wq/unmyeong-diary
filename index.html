@@ -1068,7 +1068,7 @@ function toast(msg){
   setTimeout(()=>t.classList.remove("show"), 2600);
 }
 $("#share-btn").addEventListener("click", async ()=>{
-  const url = location.origin + location.pathname.replace(/\/event\/(free-result|paid-click)\/?$/, "/");
+  const url = location.origin + location.pathname.replace(/\/event\/(free-start|free-result|paid-click)\/?$/, "/");
   const data = {title:"운명일기", text:"내 일간부터 찾는 쉬운 사주, 운명일기에서 무료로 확인해 보세요.", url};
   if(navigator.share){
     try{ await navigator.share(data); return; }catch(e){ if(e.name==="AbortError") return; }
@@ -1198,7 +1198,8 @@ $("#share-card-btn").addEventListener("click", async ()=>{
   toast("요약 카드가 저장됐어요.");
 });
 
-/* 익명 집계: 생년월일 등 개인정보 없이 고정 이벤트명만 가상 경로와 쿼리(?event=...)로 바꿔 Cloudflare Web Analytics SPA 페이지뷰로 셉니다. 해시만 바꾸면 페이지뷰가 발생하지 않고 쿼리만으로는 Path에서 구분되지 않을 수 있어 /event/free-result, /event/paid-click 경로를 함께 씁니다. */ const ANON_EVENTS=new Set(["free-result","paid-click"]); const anonBasePath=(location.pathname.replace(/\/event\/(free-result|paid-click)\/?$/,"/")||"/"); if(/\/event\/(free-result|paid-click)\/?$/.test(location.pathname)){try{history.replaceState(null,"",anonBasePath);}catch(e){}} function trackAnonymousPageview(event){if(!ANON_EVENTS.has(event))return;try{const base=anonBasePath.endsWith("/")?anonBasePath.slice(0,-1):anonBasePath;history.pushState({anonEvent:event},"",base+"/event/"+event+"?event="+event);}catch(e){}} document.addEventListener("click",function(e){const a=e.target.closest&&e.target.closest("#product-list a.btn[href], a[data-anon-event]");if(!a)return;const ev=a.dataset.anonEvent||"paid-click";if(ANON_EVENTS.has(ev))trackAnonymousPageview(ev);},true);
+/* 익명 집계: 생년월일 등 개인정보 없이 고정 이벤트명만 가상 경로와 쿼리(?event=...)로 바꿔 Cloudflare Web Analytics SPA 페이지뷰로 셉니다. 해시만 바꾸면 페이지뷰가 발생하지 않고 쿼리만으로는 Path에서 구분되지 않을 수 있어 /event/free-start, /event/free-result, /event/paid-click 경로를 함께 씁니다. */ const ANON_EVENTS=new Set(["free-start","free-result","paid-click"]); const anonBasePath=(location.pathname.replace(/\/event\/(free-start|free-result|paid-click)\/?$/,"/")||"/"); if(/\/event\/(free-start|free-result|paid-click)\/?$/.test(location.pathname)){try{history.replaceState(null,"",anonBasePath);}catch(e){}} function trackAnonymousPageview(event){if(!ANON_EVENTS.has(event))return;try{const base=anonBasePath.endsWith("/")?anonBasePath.slice(0,-1):anonBasePath;history.pushState({anonEvent:event},"",base+"/event/"+event+"?event="+event);}catch(e){}} document.addEventListener("click",function(e){const a=e.target.closest&&e.target.closest("#product-list a.btn[href], a[data-anon-event]");if(!a)return;const ev=a.dataset.anonEvent||"paid-click";if(ANON_EVENTS.has(ev))trackAnonymousPageview(ev);},true);
+/* 무료 시작: 생년월일 폼에 처음 상호작용(focusin/input/change)할 때 페이지 로드당 최대 1회만 익명 이벤트를 보냅니다(입력값·개인정보 미포함). */ let freeStartSent=false; (function(){const birthForm=document.getElementById("birth-form"); if(!birthForm)return; const fireFreeStart=function(){ if(freeStartSent)return; freeStartSent=true; trackAnonymousPageview("free-start"); }; ["focusin","input","change"].forEach(function(t){ birthForm.addEventListener(t,fireFreeStart,true); }); })();
 const PRODUCTS = [
   {name:"2027 신년운세", price:"990원", link:"https://www.groble.im/products/v9DSHN", pages:"A4 약 11~12쪽 · 목차: 십성 정밀 분석 / 대운 흐름 / 2027년 전체 흐름 / 월별 키워드 / 재물·일·관계 / 행운 습관",
    sample:"“2027년은 씨앗을 심는 해예요. 상반기에 시작한 작은 습관이 하반기의 큰 흐름을 바꿉니다.”"},
