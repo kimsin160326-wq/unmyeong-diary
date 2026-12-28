@@ -8,9 +8,9 @@
 <meta property="og:title" content="운명일기 — 나를 알아가는 작은 시간">
 <meta property="og:description" content="내 일간부터 찾는 쉬운 사주. 매일 아침 30초 체크인.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#1C2335">
 <meta property="og:image" content="https://unmyeong-diary.onrender.com/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -150,7 +150,7 @@ dialog::backdrop{background:rgba(35,38,64,.45)}
 footer .fox-badge{margin-bottom:6px}
 .footer-badge{margin:0}
 /* ===== 인도점성술 보너스 팝업 ===== */
-dialog.vedic-popup{width:min(860px,94vw);max-width:min(860px,94vw);max-height:92dvh;margin:auto;padding:0;border:none;border-radius:24px;overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 26px 70px rgba(12,18,38,.45);overscroll-behavior:contain}
+dialog.vedic-popup{width:min(860px,94vw);max-width:min(860px,94vw);max-height:90vh;max-height:90dvh;margin:auto;padding:0;border:none;border-radius:24px;overflow-y:auto;overflow-x:hidden;background:var(--card);color:var(--ink);box-shadow:0 26px 70px rgba(12,18,38,.45);overscroll-behavior:contain}
 dialog.vedic-popup::backdrop{background:rgba(15,21,42,.56);backdrop-filter:blur(2px)}
 dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
 @keyframes vpIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
@@ -179,12 +179,31 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
 .vp-foot > span{color:var(--line)}
 .vp-linkbtn{background:none;border:none;color:var(--muted);font-size:.85rem;cursor:pointer;padding:10px 8px;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-family:inherit}
 .vp-linkbtn:hover{color:var(--ink)}
+/* 인앱 브라우저(스레드·인스타)처럼 세로가 짧은 모바일 화면에서 팝업 전체가 한 화면에 들어오도록 압축 */
+@media(max-width:759px){
+  dialog.vedic-popup{border-radius:20px}
+  .vp-top{padding:10px 10px 10px 12px;gap:9px}
+  .vp-fox{width:54px;height:54px;border-radius:18%}
+  .vp-headtext{padding-right:36px}
+  .vp-kicker{font-size:.58rem;letter-spacing:.2em}
+  .vp-headtext h2{font-size:clamp(.92rem,3.8vw,1.24rem);line-height:1.28;margin-top:2px}
+  .vp-close{top:5px;right:5px;width:38px;height:38px}
+  .vp-close svg{width:16px;height:16px}
+  .vp-body{padding:9px 12px 8px;gap:8px}
+  .vp-sample img{width:auto;max-width:100%;max-height:21dvh;height:auto;margin:0 auto;border-radius:11px}
+  .vp-sample figcaption{font-size:.66rem;margin-top:3px;line-height:1.35}
+  .vp-lead{font-size:.86rem;line-height:1.42}
+  .vp-note{margin-top:5px !important;font-size:.74rem;line-height:1.42;padding:5px 8px;border-radius:7px}
+  .vp-cta{margin-top:8px;padding:12px 14px}
+  .vp-foot{margin-top:1px}
+  .vp-linkbtn{padding:7px 8px;min-height:38px;font-size:.82rem}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="header-in">
-    <a class="logo" href="#top"><img class="logo-mark" src="assets/logo-emblem.png" alt="" width="32" height="32"> 운명일기</a>
+    <a class="logo" href="#top"><img class="logo-mark" src="/assets/logo-emblem.png" alt="" width="32" height="32"> 운명일기</a>
     <nav aria-label="주요 메뉴">
       <a href="#birth">무료 사주</a>
       <a href="#reports">리포트</a>
@@ -201,7 +220,7 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
     </div>
     <div class="hero-inner">
       <div class="hero-mascot-wrap">
-        <img class="hero-mascot" src="assets/logo-emblem.png" alt="초승달 위에 누워 일기를 읽는 달 타는 여우와 운명일기 로고" width="640" height="640" fetchpriority="high">
+        <img class="hero-mascot" src="/assets/logo-emblem.png" alt="초승달 위에 누워 일기를 읽는 달 타는 여우와 운명일기 로고" width="640" height="640" fetchpriority="high">
       </div>
       <p class="kicker">YOUR STORY, YOUR STARS</p>
       <h1>나를 알아가는<br>작은 시간.</h1>
@@ -298,7 +317,7 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
       <h3 class="serif">2027년, 내 사주를 더 깊이 읽고 싶다면</h3>
       <p class="help">십성 정밀 분석과 대운·월별 흐름을 담은 2027 신년운세 리포트를 지금 만나 보세요.</p>
       <p class="help" style="margin:0 0 12px">결제 시 <b>인도점성술(조티시) 인생 그래프</b>도 보너스로 무료 제작해 드려요.</p>
-      <p style="margin:0 0 12px"><span class="fox-badge"><img src="assets/fox-avatar-256.png" alt="" width="30" height="30"><span>운명일기 · 달 타는 여우</span></span></p>
+      <p style="margin:0 0 12px"><span class="fox-badge"><img src="/assets/fox-avatar-256.png" alt="" width="30" height="30"><span>운명일기 · 달 타는 여우</span></span></p>
       <a class="btn gold" id="result-report-cta" data-anon-event="paid-click" href="https://www.groble.im/products/v9DSHN" target="_blank" rel="noopener" style="width:100%;text-align:center">990원 맞춤 리포트 보러 가기</a>
       <p class="help" style="margin-top:12px">그로블 상품 페이지로 이동해요. 다른 리포트는 <a href="#reports">03 리포트 섹션</a>에서 볼 수 있어요.</p>
     </div>
@@ -345,7 +364,7 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
 
 <footer>
   <div class="wrap">
-    <p class="footer-badge"><span class="fox-badge"><img src="assets/fox-avatar-256.png" alt="" width="30" height="30"><span>운명일기 · 달 타는 여우</span></span></p>
+    <p class="footer-badge"><span class="fox-badge"><img src="/assets/fox-avatar-256.png" alt="" width="30" height="30"><span>운명일기 · 달 타는 여우</span></span></p>
     <div class="ornament sm" aria-hidden="true">✦ ☾ ✦</div>
     <p><span aria-hidden="true">☾</span> 운명일기 · <a href="https://www.instagram.com/destiniy_diary_saju" target="_blank" rel="noopener">인스타그램 @destiniy_diary_saju</a> · <a href="https://www.threads.com/@destiniy_diary_saju" target="_blank" rel="noopener">스레드 @destiniy_diary_saju</a></p>
     <p>운명일기는 전통 명리의 상징을 활용한 오락·자기성찰 콘텐츠입니다. 의학·법률·투자 등 전문 판단을 대신하지 않습니다.</p>
@@ -361,7 +380,7 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
 <dialog id="vedic-popup" class="vedic-popup" aria-labelledby="vedic-popup-title">
   <div class="vp-top">
     <span class="vp-stars" aria-hidden="true"></span>
-    <img class="vp-fox" src="assets/logo-emblem.png" alt="운명일기 · 달 타는 여우 로고" width="92" height="92">
+    <img class="vp-fox" src="/assets/logo-emblem.png" alt="운명일기 · 달 타는 여우 로고" width="92" height="92">
     <div class="vp-headtext">
       <p class="vp-kicker">JYOTISH · BONUS</p>
       <h2 id="vedic-popup-title">유료 리포트 결제 시 <em>인도점성술(조티시)</em> 인생 그래프 <em>무료 제작</em></h2>
@@ -372,7 +391,7 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
   </div>
   <div class="vp-body">
     <figure class="vp-sample">
-      <img src="sample-vedic-preview.png" alt="인도점성술(조티시) 마하다샤 대운 흐름 인생 그래프 예시" width="1000" height="640">
+      <img src="/sample-vedic-preview.png" alt="인도점성술(조티시) 마하다샤 대운 흐름 인생 그래프 예시" width="1000" height="640">
       <figcaption>예시 그래픽 · 실제 그래프는 출생 정보에 맞춰 직접 제작해요</figcaption>
     </figure>
     <div class="vp-copy">
