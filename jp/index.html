@@ -233,6 +233,22 @@ dialog.info-pop[open]{animation:vpIn .28s ease-out}
 .ip-ig{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--gold);background:#FBF3DE;color:var(--ink);font-size:.86rem;font-weight:700;text-decoration:none;line-height:1.4;text-align:center}
 .ip-ig:hover,.ip-ig:focus-visible{background:#F3E6C8}
 .ip-closebtn{display:block;width:100%;min-height:48px;padding:12px 16px;border-radius:999px;border:none;background:var(--ink);color:#FFF8E8;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
+/* ===== 太陽星座（12星座）× 2027 ひとこと ===== */
+.zodiac-card{margin:0 0 16px;padding:14px 16px 13px;border-radius:18px;position:relative;
+  background:radial-gradient(circle at 90% 0%,rgba(232,196,124,.32),transparent 44%),linear-gradient(160deg,#FFF9EA 0%,#FBF3DE 100%);
+  border:1px solid rgba(176,132,62,.55);box-shadow:0 2px 10px rgba(35,38,64,.06),inset 0 0 0 1px rgba(255,255,255,.55)}
+.zodiac-top{display:flex;align-items:center;gap:11px}
+.zodiac-glyph{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 28%,#F8E2AA 0%,#D9AE5B 62%,#B0843E 100%);color:#FFF8E8;
+  font-size:1.32rem;line-height:1;box-shadow:0 0 0 2px rgba(176,132,62,.22),0 4px 10px rgba(176,132,62,.22)}
+.zodiac-headtext{flex:1;min-width:0}
+.zodiac-kicker{margin:0;font-size:.6rem;letter-spacing:.2em;font-weight:700;color:#8F6A2E;line-height:1.4}
+.zodiac-name{margin:1px 0 0;font-family:var(--serif);font-size:1.12rem;font-weight:700;line-height:1.4;color:var(--ink);letter-spacing:.01em}
+.zodiac-meta{margin:2px 0 0;font-size:.76rem;color:var(--muted);line-height:1.45}
+.zodiac-fortune{margin:11px 0 0;padding:9px 12px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.zodiac-fortune-label{margin:0 0 2px;font-size:.66rem;letter-spacing:.14em;font-weight:700;color:var(--gold);line-height:1.4}
+.zodiac-fortune-line{margin:0;font-size:.95rem;font-weight:700;line-height:1.55;color:var(--ink);text-wrap:balance}
+.zodiac-note{margin:8px 2px 0;font-size:.73rem;color:var(--muted);line-height:1.45}
 </style>
 </head>
 <body>
@@ -310,6 +326,21 @@ dialog.info-pop[open]{animation:vpIn .28s ease-out}
   <section id="result" class="wrap hidden" aria-labelledby="result-h" aria-live="polite">
     <p class="sec-kicker">02 / あなたの命式</p>
     <h2 id="result-h">あなたの命式（四柱）</h2>
+    <div class="zodiac-card hidden" id="zodiac-card">
+      <div class="zodiac-top">
+        <span class="zodiac-glyph" id="zodiac-glyph" aria-hidden="true">✦</span>
+        <div class="zodiac-headtext">
+          <p class="zodiac-kicker">SUN SIGN · 12星座</p>
+          <p class="zodiac-name" id="zodiac-name"></p>
+          <p class="zodiac-meta" id="zodiac-meta"></p>
+        </div>
+      </div>
+      <div class="zodiac-fortune">
+        <p class="zodiac-fortune-label">2027年 ひとこと運勢</p>
+        <p class="zodiac-fortune-line" id="zodiac-line"></p>
+      </div>
+      <p class="zodiac-note hidden" id="zodiac-note"></p>
+    </div>
     <div class="card">
       <p id="result-summary" class="help"></p>
       <p id="term-note" class="help"></p>
@@ -667,6 +698,54 @@ function solarLongitude(msUtc){
   const lambda = L0 + C - 0.00569 - 0.00478*Math.sin(omega*rad);
   return ((lambda%360)+360)%360;
 }
+/* ============================================================
+   太陽星座（12星座）と2027年のひとこと運勢
+   - 既存の solarLongitude()（太陽黄経 0°〜360°）を30°ごとに区切って判定。
+   - 出生時刻が不明なときは正午（JST）を代表時刻として計算。
+   - その日の中で星座が切り替わる「境界日」は、時刻不明の場合だけ注記する。
+   ============================================================ */
+const ZODIAC_SIGNS = [
+  {name:"牡羊座", glyph:"♈", element:"火", range:"3/21 – 4/19", line:"動き出すと一気に運が開く"},
+  {name:"牡牛座", glyph:"♉", element:"地", range:"4/20 – 5/20", line:"こだわったものが価値になる"},
+  {name:"双子座", glyph:"♊", element:"風", range:"5/21 – 6/21", line:"ひと言がご縁を連れてくる"},
+  {name:"蟹座", glyph:"♋", element:"水", range:"6/22 – 7/22", line:"守ってきた優しさが花開く"},
+  {name:"獅子座", glyph:"♌", element:"火", range:"7/23 – 8/22", line:"主役の場に自然と選ばれる"},
+  {name:"乙女座", glyph:"♍", element:"地", range:"8/23 – 9/22", line:"細やかな優しさが評価される"},
+  {name:"天秤座", glyph:"♎", element:"風", range:"9/23 – 10/23", line:"迷ったら心が軽いほうへ"},
+  {name:"蠍座", glyph:"♏", element:"水", range:"10/24 – 11/22", line:"深く想うほど願いが叶う"},
+  {name:"射手座", glyph:"♐", element:"火", range:"11/23 – 12/21", line:"思い切った一歩が福を呼ぶ"},
+  {name:"山羊座", glyph:"♑", element:"地", range:"12/22 – 1/19", line:"積み上げたものが形になる"},
+  {name:"水瓶座", glyph:"♒", element:"風", range:"1/20 – 2/18", line:"ひらめきが幸運への近道"},
+  {name:"魚座", glyph:"♓", element:"水", range:"2/19 – 3/20", line:"やさしさが巡り巡って返る"}
+];
+function zodiacIndexOfLon(lon){ return Math.floor((((lon % 360) + 360) % 360) / 30) % 12; }
+function solarZodiacOf(y, m, d, hour, minute){
+  minute = minute || 0;
+  const unknown = (hour === null || hour === undefined);
+  const effHour = unknown ? 12 : hour;
+  const ms = Date.UTC(y, m-1, d, effHour-9, minute); // JST → UTC
+  const lon = solarLongitude(ms);
+  const idx = zodiacIndexOfLon(lon);
+  // その日の 00:00 JST と 23:59 JST で星座が変わるかを確認（境界日判定）
+  const dayStart = Date.UTC(y, m-1, d, -9, 0, 0);
+  const dayEnd = Date.UTC(y, m-1, d, 14, 59, 59);
+  const boundary = zodiacIndexOfLon(solarLongitude(dayStart)) !== zodiacIndexOfLon(solarLongitude(dayEnd));
+  return {sign: ZODIAC_SIGNS[idx], idx, lon, unknown, boundary};
+}
+function renderZodiac(y, m, d, hour, minute, noTime){
+  const box = $("#zodiac-card");
+  if(!box) return;
+  const z = solarZodiacOf(y, m, d, noTime ? null : hour, minute);
+  $("#zodiac-glyph").textContent = z.sign.glyph;
+  $("#zodiac-name").textContent = `あなたの太陽星座：${z.sign.name}`;
+  $("#zodiac-meta").textContent = `${z.sign.range} · エレメント ${z.sign.element}`;
+  $("#zodiac-line").textContent = z.sign.line;
+  const note = $("#zodiac-note");
+  const showNote = z.unknown && z.boundary;
+  note.textContent = showNote ? "※ 境界日のため出生時刻で変わる場合があります" : "";
+  note.classList.toggle("hidden", !showNote);
+  box.classList.remove("hidden");
+}
 /* 十二節（月の境界）：名前、太陽黄経、月支インデックス、おおよその新暦月・日（探索中心） */
 const JEOL = [
   {name:"小寒", lon:285, branch:1,  approx:[1,6]},
@@ -1020,6 +1099,7 @@ function renderResult(y,m,d,hour,minute,noTime,gender,direction,fromRecompute){
 
   const si = c.day.si, stem = c.day.stem, info = ILGAN[si];
   renderTeaser2027(si, stem);
+  renderZodiac(y, m, d, hour, minute, noTime);
   $("#ilgan-title").innerHTML = `あなたの日干は <span class="nb">${stem}（${STEM_KANA[si]}）</span>—— ${info.symbol}のタイプです`;
   $("#ilgan-desc").textContent = info.oneline;
   $("#ilgan-sections").innerHTML = [

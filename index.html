@@ -270,6 +270,22 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
   .vp-foot{margin-top:1px}
   .vp-linkbtn{padding:7px 12px;min-height:44px;min-width:44px;font-size:.82rem}
 }
+/* ===== 태양 별자리(12별자리) × 2027 한 줄 ===== */
+.zodiac-card{margin:0 0 16px;padding:13px 15px 12px;border-radius:18px;position:relative;
+  background:radial-gradient(circle at 90% 0%,rgba(232,196,124,.32),transparent 44%),linear-gradient(160deg,#FFF9EA 0%,#FBF3DE 100%);
+  border:1px solid rgba(176,132,62,.55);box-shadow:0 2px 10px rgba(35,38,64,.06),inset 0 0 0 1px rgba(255,255,255,.55)}
+.zodiac-top{display:flex;align-items:center;gap:10px}
+.zodiac-glyph{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 28%,#F8E2AA 0%,#D9AE5B 62%,#B0843E 100%);color:#FFF8E8;
+  font-size:1.28rem;line-height:1;box-shadow:0 0 0 2px rgba(176,132,62,.22),0 4px 10px rgba(176,132,62,.22)}
+.zodiac-headtext{flex:1;min-width:0}
+.zodiac-kicker{margin:0;font-size:.6rem;letter-spacing:.18em;font-weight:700;color:#8F6A2E;line-height:1.4}
+.zodiac-name{margin:1px 0 0;font-family:"Noto Serif KR","Apple SD Gothic Neo",serif;font-size:1.06rem;font-weight:700;line-height:1.4;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
+.zodiac-meta{margin:1px 0 0;font-size:.75rem;color:var(--muted);line-height:1.45}
+.zodiac-fortune{margin:10px 0 0;padding:9px 12px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.zodiac-fortune-label{margin:0 0 1px;font-size:.66rem;letter-spacing:.12em;font-weight:700;color:var(--gold);line-height:1.4}
+.zodiac-fortune-line{margin:0;font-size:.94rem;font-weight:700;line-height:1.5;color:var(--ink);word-break:keep-all;text-wrap:balance}
+.zodiac-note{margin:7px 2px 0;font-size:.73rem;color:var(--muted);line-height:1.45;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -347,6 +363,21 @@ dialog.vedic-popup[open]{animation:vpIn .28s ease-out}
   <section id="result" class="wrap hidden" aria-labelledby="result-h" aria-live="polite">
     <p class="sec-kicker">02 / YOUR CHART</p>
     <h2 id="result-h">나의 사주팔자</h2>
+    <div class="zodiac-card hidden" id="zodiac-card">
+      <div class="zodiac-top">
+        <span class="zodiac-glyph" id="zodiac-glyph" aria-hidden="true">✦</span>
+        <div class="zodiac-headtext">
+          <p class="zodiac-kicker">SUN SIGN · 별자리</p>
+          <p class="zodiac-name" id="zodiac-name"></p>
+          <p class="zodiac-meta" id="zodiac-meta"></p>
+        </div>
+      </div>
+      <div class="zodiac-fortune">
+        <p class="zodiac-fortune-label">2027 한 줄</p>
+        <p class="zodiac-fortune-line" id="zodiac-line"></p>
+      </div>
+      <p class="zodiac-note hidden" id="zodiac-note"></p>
+    </div>
     <div class="card">
       <p id="result-summary" class="help"></p>
       <p id="term-note" class="help"></p>
@@ -740,6 +771,54 @@ function solarLongitude(msUtc){ // 겉보기 태양 황경(도, 0~360)
   const lambda = L0 + C - 0.00569 - 0.00478*Math.sin(omega*rad); // 겉보기 황경 보정
   return ((lambda%360)+360)%360;
 }
+/* ============================================================
+   태양 별자리(12별자리)와 2027 한 줄 운세
+   - 기존 solarLongitude()(태양 황경 0°~360°)을 30° 단위로 나눠 판정.
+   - 출생 시각을 모르면 정오(KST)를 대표 시각으로 계산.
+   - 그날 안에 별자리가 바뀌는 경계일은 시각 미상일 때만 작게 안내.
+   ============================================================ */
+const ZODIAC_SIGNS = [
+  {name:"양자리", glyph:"♈", element:"불", range:"3/21 ~ 4/19", line:"움직이기 시작하면 운이 한 번에 열려요"},
+  {name:"황소자리", glyph:"♉", element:"흙", range:"4/20 ~ 5/20", line:"고집한 것이 가치가 돼요"},
+  {name:"쌍둥이자리", glyph:"♊", element:"바람", range:"5/21 ~ 6/21", line:"한마디가 인연을 데려와요"},
+  {name:"게자리", glyph:"♋", element:"물", range:"6/22 ~ 7/22", line:"지켜온 다정함이 꽃피어요"},
+  {name:"사자자리", glyph:"♌", element:"불", range:"7/23 ~ 8/22", line:"주인공 자리에 자연스레 뽑혀요"},
+  {name:"처녀자리", glyph:"♍", element:"흙", range:"8/23 ~ 9/22", line:"섬세한 다정함이 인정받아요"},
+  {name:"천칭자리", glyph:"♎", element:"바람", range:"9/23 ~ 10/23", line:"망설여질 땐 마음이 가벼운 쪽으로"},
+  {name:"전갈자리", glyph:"♏", element:"물", range:"10/24 ~ 11/22", line:"깊이 그릴수록 소원이 이뤄져요"},
+  {name:"사수자리", glyph:"♐", element:"불", range:"11/23 ~ 12/21", line:"과감한 한 걸음이 복을 불러요"},
+  {name:"염소자리", glyph:"♑", element:"흙", range:"12/22 ~ 1/19", line:"쌓아온 것이 모습을 드러내요"},
+  {name:"물병자리", glyph:"♒", element:"바람", range:"1/20 ~ 2/18", line:"번뜩이는 영감이 행운의 지름길"},
+  {name:"물고기자리", glyph:"♓", element:"물", range:"2/19 ~ 3/20", line:"다정함이 돌고 돌아 다시 돌아와요"}
+];
+function zodiacIndexOfLon(lon){ return Math.floor((((lon % 360) + 360) % 360) / 30) % 12; }
+function solarZodiacOf(y, m, d, hour, minute){
+  minute = minute || 0;
+  const unknown = (hour === null || hour === undefined);
+  const effHour = unknown ? 12 : hour;
+  const ms = Date.UTC(y, m-1, d, effHour-9, minute); // KST → UTC
+  const lon = solarLongitude(ms);
+  const idx = zodiacIndexOfLon(lon);
+  // 그날 00:00 KST와 23:59 KST에 별자리가 바뀌는지 확인(경계일 판정)
+  const dayStart = Date.UTC(y, m-1, d, -9, 0, 0);
+  const dayEnd = Date.UTC(y, m-1, d, 14, 59, 59);
+  const boundary = zodiacIndexOfLon(solarLongitude(dayStart)) !== zodiacIndexOfLon(solarLongitude(dayEnd));
+  return {sign: ZODIAC_SIGNS[idx], idx, lon, unknown, boundary};
+}
+function renderZodiac(y, m, d, hour, minute, noTime){
+  const box = $("#zodiac-card");
+  if(!box) return;
+  const z = solarZodiacOf(y, m, d, noTime ? null : hour, minute);
+  $("#zodiac-glyph").textContent = z.sign.glyph;
+  $("#zodiac-name").textContent = `내 별자리: ${z.sign.name} (${z.sign.element})`;
+  $("#zodiac-meta").textContent = z.sign.range;
+  $("#zodiac-line").textContent = z.sign.line;
+  const note = $("#zodiac-note");
+  const showNote = z.unknown && z.boundary;
+  note.textContent = showNote ? "※ 경계일이라 시간에 따라 달라질 수 있어요" : "";
+  note.classList.toggle("hidden", !showNote);
+  box.classList.remove("hidden");
+}
 /* 12절(월 경계): 이름, 태양 황경, 월지 인덱스, 대략의 양력 월·일(탐색 중심) */
 const JEOL = [
   {name:"소한", lon:285, branch:1,  approx:[1,6]},
@@ -1098,6 +1177,7 @@ function renderResult(y,m,d,hour,minute,noTime,gender,direction,fromRecompute){
 
   const stem = c.day.stem, info = ILGAN[stem];
   renderTeaser2027(stem, c.day.stemH);
+  renderZodiac(y, m, d, hour, minute, noTime);
   $("#ilgan-title").textContent = `내 일간은 ${stem}(${c.day.stemH}), ${info.symbol}${josa(info.symbol,"이에요","예요")}`;
   $("#ilgan-desc").textContent = info.oneline;
   $("#ilgan-sections").innerHTML = [
